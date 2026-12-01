@@ -159,7 +159,7 @@ function LadderWorkshop({
           {error}
         </p>
       )}
-      {pair && options && (
+      {pair && options?.length !== undefined && (
         <div className={styles.inset}>
           <h3>
             {pair[0]} to {pair[1]}
@@ -357,6 +357,7 @@ export function WordplayArcade({
   }
   async function submit(value: string) {
     if (!current || busy.current) return
+    const trigger = document.activeElement
     busy.current = true
     setPending(true)
     try {
@@ -367,6 +368,16 @@ export function WordplayArcade({
     } finally {
       busy.current = false
       setPending(false)
+      requestAnimationFrame(() => {
+        if (
+          document.activeElement === document.body &&
+          trigger instanceof HTMLElement
+        ) {
+          if (trigger.isConnected && !trigger.matches(':disabled'))
+            trigger.focus({ preventScroll: true })
+          else focus.current?.focus({ preventScroll: true })
+        }
+      })
     }
   }
   const lineup = useMemo(() => {
@@ -620,14 +631,19 @@ export function WordplayArcade({
                         : `${clock(Math.abs(current.state.splits.at(-1)! - current.run.ghost[current.state.splits.length - 1]))} ${current.state.splits.at(-1)! <= current.run.ghost[current.state.splits.length - 1] ? 'ahead of' : 'behind'} your ghost at move ${current.state.splits.length}.`}
                   </p>
                 )}
-                <div aria-busy={pending}>
+                <fieldset
+                  disabled={pending}
+                  aria-busy={pending}
+                  aria-label="Board controls"
+                  className={styles.boardControls}
+                >
                   <WordplayBoard
                     key={current.run.id + ':' + current.state.stage}
                     puzzle={current.run.puzzles[current.state.stage]}
                     board={current.state.boards[current.state.stage]}
                     onMove={(v) => void submit(v)}
                   />
-                </div>
+                </fieldset>
               </>
             ) : (
               <>
