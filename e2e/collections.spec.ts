@@ -63,7 +63,12 @@ test('recipe import previews, merges without duplicates, and keeps unavailable g
     await shelf.getByLabel('Exported recipe').inputValue(),
   )
   await page.getByText('Import a recipe', { exact: true }).click()
-  await page.getByRole('textbox', { name: /^Collection recipe/i }).fill('{}')
+  const recipeInput = page.getByRole('textbox', { name: /^Collection recipe/i })
+  const importButton = page.getByRole('button', {
+    name: 'Import collection',
+    exact: true,
+  })
+  await recipeInput.fill('{}')
   await page.getByRole('button', { name: 'Preview import' }).click()
   await expect(page.locator('main').getByRole('alert')).toContainText(
     'version 1',
@@ -73,13 +78,12 @@ test('recipe import previews, merges without duplicates, and keeps unavailable g
     slugs: [...original.slugs, 'retired-game', '2048', '2048'],
   }
   for (let n = 0; n < 2; n++) {
-    await page
-      .getByRole('textbox', { name: /^Collection recipe/i })
-      .fill(JSON.stringify(recipe))
+    await recipeInput.fill(JSON.stringify(recipe))
     await page.getByRole('button', { name: 'Preview import' }).click()
-    await page
-      .getByRole('button', { name: 'Import collection', exact: true })
-      .click()
+    await importButton.click()
+    await expect(recipeInput).toBeEnabled()
+    await expect(recipeInput).toHaveValue('')
+    await expect(importButton).toBeHidden()
     await expect(shelf.locator('ol li')).toHaveCount(6)
   }
   await expect(shelf.getByText('Unavailable in this catalog')).toBeVisible()

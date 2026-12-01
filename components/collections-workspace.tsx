@@ -35,11 +35,16 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
   const favorites = useBrowserStorage('favorites')
   const view = useSearchParams().get('view') ?? 'shelves'
   const [selected, setSelected] = useState<string>()
-  function select(id: string) {
+  function select(id: string, previousFocus = document.activeElement) {
     setSelected(id)
-    requestAnimationFrame(() =>
-      document.getElementById('collection-detail')?.focus(),
-    )
+    requestAnimationFrame(() => {
+      if (
+        document.activeElement === previousFocus ||
+        document.activeElement === document.body
+      ) {
+        document.getElementById('collection-detail')?.focus()
+      }
+    })
   }
   const [search, setSearch] = useState('')
   const [name, setName] = useState('')
@@ -48,6 +53,7 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
   const [creating, setCreating] = useState(false)
   const [paste, setPaste] = useState('')
   const [preview, setPreview] = useState<Recipe>()
+  const [importing, setImporting] = useState(false)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [pendingEdits, setPendingEdits] = useState(0)
@@ -108,7 +114,9 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
     }
   }
   async function acceptRecipe() {
-    if (!preview) return
+    if (!preview || importing) return
+    const previousFocus = document.activeElement
+    setImporting(true)
     let target = ''
     if (
       await save((library) => {
@@ -121,11 +129,12 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
         return { ...library, shelves: result.shelves }
       }, 'Recipe imported. Existing games keep their order.')
     ) {
-      select(target)
+      select(target, previousFocus)
       setSearch('')
       setPaste('')
       setPreview(undefined)
     }
+    setImporting(false)
   }
 
   return (
@@ -292,6 +301,7 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
                 Collection recipe
                 <textarea
                   aria-label="Collection recipe"
+                  disabled={importing}
                   rows={4}
                   value={paste}
                   onChange={(e) => {
@@ -302,7 +312,7 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
               </label>
               <button
                 className={styles.second}
-                disabled={!paste.trim()}
+                disabled={importing || !paste.trim()}
                 onClick={() => {
                   try {
                     setPreview(parseRecipe(paste))
@@ -327,7 +337,11 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
                     Matching collections merge. Unavailable games stay on the
                     shelf.
                   </p>
-                  <button className={styles.primary} onClick={acceptRecipe}>
+                  <button
+                    className={styles.primary}
+                    disabled={importing}
+                    onClick={acceptRecipe}
+                  >
                     Import collection
                   </button>
                 </div>
