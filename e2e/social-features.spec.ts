@@ -96,7 +96,7 @@ test.describe('Social Features', () => {
     await page.waitForTimeout(2000)
 
     const hasEntries = await page
-      .locator('.font-bold.text-lg')
+      .getByRole('list', { name: 'Leaderboard scores' }).getByRole('listitem')
       .first()
       .isVisible()
       .catch(() => false)
@@ -112,7 +112,7 @@ test.describe('Social Features', () => {
     await page.waitForTimeout(2000)
 
     const hasComments = await page
-      .locator('p.text-sm.text-white\\/70')
+      .getByRole('list', { name: 'Posted comments' }).getByRole('listitem')
       .first()
       .isVisible()
       .catch(() => false)

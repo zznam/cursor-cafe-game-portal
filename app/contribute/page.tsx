@@ -1,176 +1,104 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Code, GitBranch, FileCode, Rocket, CheckCircle2, XCircle } from 'lucide-react'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ChevronDown } from 'lucide-react'
+import { Github } from '@/components/brand-icons'
+import styles from '../support.module.css'
+
+const repository = 'https://github.com/zznam/cursor-cafe-game-portal'
+
+export const metadata: Metadata = {
+  title: 'Contribute your game — Cursor Café',
+  description: 'Package your Phaser game, test it locally, and share it with the Cursor Café community.',
+}
+
+const sections = [
+  ['fork', 'Fork the repository'],
+  ['package', 'Create a game package'],
+  ['catalog', 'Seed the catalog'],
+  ['submit', 'Submit a pull request'],
+  ['guidelines', 'Game guidelines'],
+]
 
 export default function ContributePage() {
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-white/5 border border-white/10">
-            <Code className="w-4 h-4 text-purple-400" />
-            <span className="text-sm text-white/70 font-medium">Developer Portal</span>
-          </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 bg-linear-to-r from-amber-200 via-purple-300 to-pink-300 bg-clip-text text-transparent">
-            Contribute Your Game
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
-            Share your Phaser game with the Cursor Café community
-          </p>
+    <div className={styles.page}>
+      <header className={styles.heading}>
+        <h1>Contribute your game</h1>
+        <p>Bring your Phaser game to the café. A game package, a local playtest, and a pull request are all it takes to submit it for review.</p>
+        <div className={styles.actions}>
+          <a className="action-primary" href={`${repository}/fork`}><Github width={18} height={18} aria-hidden="true" /> Fork on GitHub</a>
+          <a className="action-secondary" href={repository}>View repository</a>
         </div>
-
-        <div className="grid gap-6 mb-12">
-          <Card className="bg-white/5 backdrop-blur-md border-white/10">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
-                <GitBranch className="w-6 h-6 text-purple-400" />
-                1. Fork the Repository
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-white/80">
-              <p className="mb-4">
-                Fork the Game Portal repository on GitHub and clone it to your local machine.
-              </p>
-              <pre className="bg-black/40 p-4 rounded-xl border border-white/10 overflow-x-auto text-sm text-purple-200 font-mono">
-                <code>git clone https://github.com/yourusername/cursor-cafe-game-portal.git</code>
-              </pre>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white/5 backdrop-blur-md border-white/10">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
-                <FileCode className="w-6 h-6 text-pink-400" />
-                2. Create Your Game Package
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-white/80 space-y-4">
-              <p>Create a new folder in the <code className="bg-white/10 px-2 py-0.5 rounded text-white font-mono text-xs">games/</code> directory:</p>
-              <pre className="bg-black/40 p-4 rounded-xl border border-white/10 overflow-x-auto text-sm text-purple-200 font-mono">
-                <code>{`games/
-  your-game-name/
-    index.ts          # Main game export
-    scenes/           # Phaser scenes
-    assets/           # Game assets
-    README.md         # Game documentation`}</code>
-              </pre>
-              <p>Your <code className="bg-white/10 px-2 py-0.5 rounded text-white font-mono text-xs">index.ts</code> should export:</p>
-              <pre className="bg-black/40 p-4 rounded-xl border border-white/10 overflow-x-auto text-sm text-purple-200 font-mono">
-                <code>{`import Phaser from 'phaser'
+      </header>
+      <div className={styles.columns}>
+        <nav className={styles.rail} aria-labelledby="guide-nav">
+          <h2 id="guide-nav">In this guide</h2>
+          <div className={styles.railLinks}>
+            {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </div>
+        </nav>
+        <div className={styles.step}>
+          <section className={styles.section} id="fork">
+            <h2>1. Fork the repository</h2>
+            <p>Create a fork on GitHub, then clone it locally. Replace YOUR-USERNAME with your GitHub username.</p>
+            <pre tabIndex={0} aria-label="Clone your fork"><code>git clone https://github.com/YOUR-USERNAME/cursor-cafe-game-portal.git</code></pre>
+          </section>
+          <section className={styles.section} id="package">
+            <h2>2. Create a game package</h2>
+            <p>Create <code>games/your-game-name/</code>. Include an <code>index.ts</code> with your metadata and game factory, any scenes and assets your game needs, and a README describing the controls. Place the catalog thumbnail in <code>public/games/your-game-name/</code>.</p>
+            <details className={styles.example}>
+              <summary>View a game module example <ChevronDown aria-hidden="true" /></summary>
+              <pre tabIndex={0} aria-label="Example game module"><code>{`import Phaser from 'phaser'
+import { GameScene } from './scenes/game-scene'
 
 export default {
   metadata: {
-    slug: 'your-game-slug',
+    slug: 'your-game-name',
     title: 'Your Game Title',
-    description: 'Game description',
-    thumbnailUrl: '/games/your-game/thumbnail.png',
-    category: 'Action',
-    tags: ['arcade', 'fun'],
+    description: 'What players will do',
+    thumbnailUrl: '/games/your-game-name/thumbnail.png',
+    category: 'Arcade',
+    tags: ['arcade'],
     developerName: 'Your Name',
     packageName: 'your-game-name',
     version: '1.0.0'
   },
-  createGame: (containerId: string) => {
-    return new Phaser.Game({
-      type: Phaser.AUTO,
-      parent: containerId,
-      width: 800,
-      height: 600,
-      scene: [/* your scenes */]
-    })
-  }
-}`}</code>
-              </pre>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white/5 backdrop-blur-md border-white/10">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
-                <Code className="w-6 h-6 text-amber-400" />
-                3. Add Game to Database
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-white/80">
-              <p className="mb-4">
-                Add metadata to your game module, then seed your local PostgreSQL catalog:
-              </p>
-              <pre className="bg-black/40 p-4 rounded-xl border border-white/10 overflow-x-auto text-sm text-purple-200 font-mono">
-                <code>{`npm run db:migrate
-npm run db:seed`}</code>
-              </pre>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white/5 backdrop-blur-md border-white/10">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
-                <Rocket className="w-6 h-6 text-emerald-400" />
-                4. Submit Pull Request
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-white/80">
-              <p className="mb-4">
-                Test your game locally, then submit a pull request with:
-              </p>
-              <ul className="list-disc list-inside space-y-2">
-                <li>Your game package in the games/ directory</li>
-                <li>All required assets and documentation</li>
-                <li>Database migration or setup instructions</li>
-                <li>Screenshots and gameplay description</li>
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10">
-          <h2 className="text-2xl font-bold text-white mb-6">Guidelines</h2>
-          <ul className="space-y-3.5 text-white/80">
-            <li className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-              <span>Games must be built with Phaser 3</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-              <span>Include proper attribution for assets</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-              <span>Optimize assets for web delivery</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-              <span>Test on multiple screen sizes</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-              <span>Follow the code style of the project</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <XCircle className="w-5 h-5 text-red-400 shrink-0" />
-              <span>No offensive or inappropriate content</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <XCircle className="w-5 h-5 text-red-400 shrink-0" />
-              <span>No copyright violations</span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="text-center mt-12">
-          <a
-            href="https://github.com/zznam/cursor-cafe-game-portal"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              size="lg"
-              className="gap-2 bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-lg shadow-purple-500/25 transition-all hover:scale-105 cursor-pointer"
-            >
-              <GitBranch className="w-5 h-5" />
-              View on GitHub
-            </Button>
-          </a>
+  createGame: (containerId: string) => new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: containerId,
+    width: 800,
+    height: 600,
+    scene: [GameScene]
+  })
+}`}</code></pre>
+            </details>
+            <p>See the <a href={`${repository}/blob/main/GAME_INTEGRATION.md`} className={styles.textLink}>game integration guide</a> for scoring, analytics, and reporting a finished round.</p>
+          </section>
+          <section className={styles.section} id="catalog">
+            <h2>3. Seed the catalog</h2>
+            <p>With your local PostgreSQL database configured, run the migrations and seed the catalog. The seed reads the metadata from your game package.</p>
+            <pre tabIndex={0} aria-label="Local catalog commands"><code>{`npm run db:migrate
+npm run db:seed`}</code></pre>
+          </section>
+          <section className={styles.section} id="submit">
+            <h2>4. Submit a pull request</h2>
+            <p>Play the game locally, then <a href={`${repository}/compare`} className={styles.textLink}>open a pull request</a>. Include the following items.</p>
+            <ul>
+              <li>Your game package, assets, and documentation.</li>
+              <li>Any database migrations or setup instructions it needs.</li>
+              <li>Screenshots, a short gameplay description, and the controls you tested.</li>
+            </ul>
+          </section>
+          <section id="guidelines" className={`${styles.section} ${styles.panel}`}>
+            <h2>Game guidelines</h2>
+            <ul>
+              <li>Use the Phaser version installed in the project and follow its code style.</li>
+              <li>Make games family-friendly and appropriate for all players.</li>
+              <li>Use artwork and audio you have permission to share, and credit their creators.</li>
+              <li>Optimize assets for the web and test your controls across screen sizes.</li>
+            </ul>
+            <p>Have a question? Read the <Link href="/faq#contributing" className={styles.textLink}>contributor FAQ</Link>.</p>
+          </section>
         </div>
       </div>
     </div>
