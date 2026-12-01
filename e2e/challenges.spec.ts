@@ -9,6 +9,19 @@ async function playGame(page: Page, title: string) {
   await page.locator('canvas').click()
 }
 
+test('skip to content focuses the challenge without leaving its deep link', async ({ page }) => {
+  await page.goto('/challenges#build')
+  const routeName = page.getByLabel('Route name')
+  await expect(routeName).toBeVisible()
+  await routeName.fill('Keyboard relay')
+  const skip = page.getByRole('link', { name: 'Skip to content' })
+  await skip.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('main')).toBeFocused()
+  await expect(page).toHaveURL(/\/challenges#build$/)
+  await expect(routeName).toHaveValue('Keyboard relay')
+})
+
 test('authored relay advances with actual games, survives reload and supports checkpoint forks and ghost races', async ({
   page,
 }) => {

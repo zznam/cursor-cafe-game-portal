@@ -5,6 +5,7 @@ import { CafeBrand } from '@/components/cafe-brand'
 import { HeaderNav } from '@/components/header-nav'
 import { MobileNav } from '@/components/mobile-nav'
 import { SearchBar } from '@/components/search-bar'
+import { SkipLink } from '@/components/skip-link'
 import './globals.css'
 import './cafe.css'
 import './shell.css'
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className={outfit.className}>
-        <a className="skip-link" href="#main-content">Skip to content</a>
+        <SkipLink />
         <div className="portal-shell">
           <header className="site-header">
             <div className="shell-width header-row">
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <MobileNav />
             </div>
           </header>
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <footer className="site-footer">
             <div className="shell-width footer-row">
               <div><CafeBrand /><p>© 2026 Cursor Café. Built with Next.js, Phaser &amp; Neon.</p></div>
