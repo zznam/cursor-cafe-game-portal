@@ -9,10 +9,10 @@ test.describe('Navigation', () => {
   test('home page displays hero section', async ({ page }) => {
     await page.goto('/')
     await expect(
-      page.getByRole('heading', { name: /Your Cozy Corner/i })
+      page.getByRole('heading', { name: /Coffee break.*Arcade time/i })
     ).toBeVisible()
     await expect(
-      page.getByText(/Grab a virtual coffee/i)
+      page.getByRole('link', { name: 'Daily challenge', exact: true })
     ).toBeVisible()
   })
 
@@ -39,7 +39,7 @@ test.describe('Navigation', () => {
     await page.locator('header a[href="/"]').filter({ hasText: /Cursor Café/i }).click()
     await expect(page).toHaveURL('/')
     await expect(
-      page.getByRole('heading', { name: /Your Cozy Corner/i })
+      page.getByRole('heading', { name: /Coffee break.*Arcade time/i })
     ).toBeVisible()
   })
 
@@ -83,7 +83,7 @@ test.describe('Navigation', () => {
 
   test('Browse All Games button navigates to games page', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('link', { name: /^Play Now$/i }).first().click()
+    await page.getByRole('link', { name: /^Browse games$/i }).first().click()
     await expect(page).toHaveURL(/\/games/)
   })
 

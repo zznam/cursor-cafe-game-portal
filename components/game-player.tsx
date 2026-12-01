@@ -1,5 +1,6 @@
 'use client'
 import type { Game } from 'phaser'
+import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GameLoader } from '@/lib/game-loader'
 import { Analytics } from '@/lib/analytics'
@@ -43,6 +44,7 @@ interface GamePlayerProps {
   packageName: string
   gameId: string
   gameSlug: string
+  cover: string
   title?: string
   category?: string
   controls?: string[]
@@ -52,6 +54,7 @@ export function GamePlayer({
   packageName,
   gameId,
   gameSlug,
+  cover,
   title,
   category = 'Other',
   controls,
@@ -336,7 +339,7 @@ export function GamePlayer({
   return (
     <div
       ref={wrapperRef}
-      className="game-shell rounded-xl bg-gray-900 border border-white/10 overflow-hidden"
+      className="game-shell"
     >
       {started && !loading && (
         <div className="flex flex-wrap gap-2 p-3 order-1">
@@ -412,7 +415,7 @@ export function GamePlayer({
         </div>
       )}
       <div
-        className="order-2 game-viewport"
+        className={`order-2 game-viewport${started ? '' : ' game-lobby'}`}
         style={{
           aspectRatio: `${config?.width ?? 800}/${config?.height ?? 600}`,
         }}
@@ -493,11 +496,13 @@ export function GamePlayer({
           </div>
         </div>
         {(!started || loading || paused) && (
-          <div className="game-overlay">
+          <div className={`game-overlay${started ? '' : ' game-welcome'}`}>
             {!started ? (
               <>
-                <h2 className="text-2xl font-bold mb-3">{title}</h2>
-                <div className="text-sm mb-4 space-y-1">
+                <Image src={cover} fill sizes="(min-width: 1024px) 760px, 100vw" unoptimized loading="eager" alt="" className="game-cover" />
+                <h2 className="game-ready-title">{title}</h2>
+                <div className="game-instructions">
+                  <p className="game-control-label">Controls</p>
                   {(controls?.length
                     ? controls
                     : [
@@ -511,7 +516,6 @@ export function GamePlayer({
                     <p key={c}>{c}</p>
                   ))}
                 </div>
-                <p className="sr-only">Controls</p>
                 <button
                   className="cafe-control primary"
                   onClick={() => void startGame()}

@@ -1,5 +1,6 @@
 'use client'
 
+import styles from '@/app/play-pages.module.css'
 import { useState } from 'react'
 import { Star, CheckCircle } from 'lucide-react'
 import { submitRating } from '@/lib/api'
@@ -38,13 +39,11 @@ export function RatingSystem({ gameId, currentRating = 0, onRatingSubmit }: Rati
   const displayRating = hoveredRating || rating
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden">
-      <div className="px-6 py-5 border-b border-white/5">
-        <h3 className="text-lg font-semibold text-white">Rate this game</h3>
-      </div>
+    <section className={styles.panel}>
+      <h2 className={styles.panelTitle}>Rate this game</h2>
 
-      <div className="p-6 space-y-5">
-        <div className="flex items-center gap-1">
+      <div className={styles.panelBody}>
+        <div className="flex flex-wrap items-center gap-1">
           {[1, 2, 3, 4, 5].map((value) => (
             <button
               key={value}
@@ -53,19 +52,19 @@ export function RatingSystem({ gameId, currentRating = 0, onRatingSubmit }: Rati
               onClick={() => setRating(value)}
               onMouseEnter={() => setHoveredRating(value)}
               onMouseLeave={() => setHoveredRating(0)}
-              className="p-1 transition-transform hover:scale-125 focus:outline-none"
+              className={styles.ratingChoice}
             >
               <Star
                 className={`w-8 h-8 transition-all duration-150 ${
                   value <= displayRating
-                    ? 'fill-yellow-400 text-yellow-400 drop-shadow-[0_0_6px_rgba(250,204,21,0.4)]'
-                    : 'text-white/20 hover:text-white/40'
+                    ? 'fill-amber-400 text-amber-800'
+                    : 'text-stone-500 hover:text-amber-800'
                 }`}
               />
             </button>
           ))}
           {displayRating > 0 && (
-            <span className="ml-3 text-sm text-white/60">
+            <span className="ml-3 text-sm text-stone-700">
               {displayRating === 1
                 ? 'Poor'
                 : displayRating === 2
@@ -79,34 +78,35 @@ export function RatingSystem({ gameId, currentRating = 0, onRatingSubmit }: Rati
           )}
         </div>
 
+        <label className={styles.fieldLabel} htmlFor="rating-review">Review (optional)</label>
         <textarea
-          aria-label="Review (optional)"
+          id="rating-review"
           maxLength={2000}
           placeholder="Write a review (optional)"
           value={review}
           onChange={(e) => setReview(e.target.value)}
           rows={4}
-          className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500/50 transition-colors resize-none"
+          className={styles.field}
         />
 
         <button
           onClick={handleSubmit}
           disabled={rating === 0 || submitting}
-          className="w-full py-2.5 px-4 rounded-lg bg-purple-600 text-white font-medium text-sm transition-all hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-purple-600"
+          className={styles.formAction}
         >
           {submitting ? 'Submitting...' : 'Submit Rating'}
         </button>
 
-        {errorMessage && <p role="alert" className="text-red-300">{errorMessage}</p>}
+        {errorMessage && <p role="alert" className="text-red-800">{errorMessage}</p>}
         {submitted && (
-          <div className="flex items-center gap-2 px-4 py-3 rounded-lg bg-green-500/10 border border-green-500/20 animate-fade-in">
-            <CheckCircle className="w-4 h-4 text-green-400 shrink-0" />
-            <p className="text-sm text-green-300">
+          <div role="status" className="flex items-center gap-2 px-4 py-3 rounded-lg bg-green-500/10 border border-green-500/20 animate-fade-in">
+            <CheckCircle className="w-4 h-4 text-green-800 shrink-0" />
+            <p className="text-sm text-green-800">
               Thanks! Your rating has been submitted.
             </p>
           </div>
         )}
       </div>
-    </div>
+    </section>
   )
 }
