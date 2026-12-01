@@ -57,7 +57,7 @@ export function ScoreSubmitDialog({ gameId, score, onClose, onSubmit, onRestoreF
       <Dialog.Portal container={typeof document === 'undefined' ? undefined : document.fullscreenElement}>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
         <Dialog.Content
-          className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md max-h-[90dvh] overflow-y-auto -translate-x-1/2 -translate-y-1/2 bg-gray-900 border border-white/15 rounded-2xl p-6 shadow-2xl"
+          className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md max-h-[90dvh] overflow-y-auto -translate-x-1/2 -translate-y-1/2 bg-[#203638] text-[#fffaf0] border border-[#718481] rounded-2xl p-6 shadow-2xl"
           onOpenAutoFocus={(event) => {
             event.preventDefault()
             inputRef.current?.focus()
@@ -73,7 +73,7 @@ export function ScoreSubmitDialog({ gameId, score, onClose, onSubmit, onRestoreF
             <button
               aria-label="Close score dialog"
               disabled={status === 'submitting'}
-              className="absolute top-4 right-4 p-1.5 text-white/70 hover:text-white rounded-lg hover:bg-white/10 disabled:opacity-50"
+              className="absolute top-2 right-2 grid place-items-center min-w-11 min-h-11 text-white/70 hover:text-white rounded-lg hover:bg-white/10 disabled:opacity-50"
             >
               <X className="w-5 h-5" />
             </button>
@@ -104,7 +104,7 @@ export function ScoreSubmitDialog({ gameId, score, onClose, onSubmit, onRestoreF
                 placeholder="Enter your name"
                 maxLength={30}
                 aria-describedby={errorMsg ? 'score-submit-error' : undefined}
-                className="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-purple-400"
+                className="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-amber-300"
                 disabled={status === 'submitting'}
               />
             </div>
@@ -116,7 +116,7 @@ export function ScoreSubmitDialog({ gameId, score, onClose, onSubmit, onRestoreF
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="flex-1 px-4 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-medium disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 px-4 py-2.5 rounded-lg bg-[#ffd2a4] hover:bg-[#ffe2be] text-[#27312f] font-medium disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {status === 'submitting' ? <><Loader2 className="w-4 h-4 animate-spin" />Submitting…</> : 'Submit Score'}
               </button>

@@ -33,7 +33,7 @@ test.describe('Game Detail Page', () => {
       timeout: 10000,
     })
 
-    const description = page.locator('p.text-white\\/85')
+    const description = page.locator('#game-description')
     await expect(description).toBeVisible({ timeout: 10000 })
   })
 
@@ -50,7 +50,7 @@ test.describe('Game Detail Page', () => {
       timeout: 10000,
     })
 
-    const categoryBadge = page.locator('.shrink-0').first()
+    const categoryBadge = page.locator('main header').getByText('Arcade', { exact: true })
     await expect(categoryBadge).toBeVisible({ timeout: 10000 })
   })
 

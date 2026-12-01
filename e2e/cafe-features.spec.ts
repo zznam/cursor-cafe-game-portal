@@ -7,7 +7,12 @@ test('discovery filters persist in the URL and random selection respects the com
   request,
 }) => {
   await page.goto('/games')
-  // A production asset regression once dropped the shared café stylesheet.
+  const filterToggle = page.getByRole('button', { name: 'Filters', exact: true })
+  if (await filterToggle.isVisible()) {
+    await filterToggle.click()
+    await expect(filterToggle).toHaveAttribute('aria-expanded', 'true')
+  }
+  // The filter controls must keep their touch targets on both layouts.
   const mood = page.getByLabel('Mood', { exact: true })
   await expect(mood).toHaveCSS('display', 'block')
   expect((await mood.boundingBox())!.height).toBeGreaterThanOrEqual(44)
