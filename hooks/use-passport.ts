@@ -76,6 +76,22 @@ export function saveActivity(activity: Activity) {
   }
   refresh()
 }
+/** Restore immutable events without replacing newer local data. A full store can be retried. */
+export function restoreActivities(activities: Activity[]) {
+  let added = 0
+  try {
+    for (const activity of activities) {
+      const valid = activitySchema.parse(activity)
+      const key = PREFIX + valid.id
+      if (localStorage.getItem(key) !== null || fallback.has(valid.id)) continue
+      localStorage.setItem(key, JSON.stringify(valid))
+      added++
+    }
+  } finally {
+    refresh()
+  }
+  return added
+}
 export function usePassport() {
   return useSyncExternalStore(
     subscribe,
