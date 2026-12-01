@@ -1,7 +1,7 @@
 'use client'
 
+import styles from '@/app/play-pages.module.css'
 import { useEffect, useState } from 'react'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { Trophy, Medal } from 'lucide-react'
 import { getLeaderboard } from '@/lib/api'
 import { LeaderboardEntry } from '@/types/game'
@@ -15,27 +15,27 @@ function RankBadge({ rank }: { rank: number }) {
   if (rank === 1) {
     return (
       <div className="w-8 h-8 rounded-full bg-yellow-500/20 border border-yellow-500/40 flex items-center justify-center">
-        <Medal className="w-4 h-4 text-yellow-400" />
+        <Medal className="w-4 h-4 text-amber-800" />
       </div>
     )
   }
   if (rank === 2) {
     return (
       <div className="w-8 h-8 rounded-full bg-gray-400/20 border border-gray-400/40 flex items-center justify-center">
-        <Medal className="w-4 h-4 text-gray-300" />
+        <Medal className="w-4 h-4 text-slate-600" />
       </div>
     )
   }
   if (rank === 3) {
     return (
       <div className="w-8 h-8 rounded-full bg-orange-600/20 border border-orange-600/40 flex items-center justify-center">
-        <Medal className="w-4 h-4 text-orange-400" />
+        <Medal className="w-4 h-4 text-orange-800" />
       </div>
     )
   }
   return (
-    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
-      <span className="text-xs font-medium text-white/50">{rank}</span>
+    <div className="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
+      <span className="text-xs font-medium text-stone-600">{rank}</span>
     </div>
   )
 }
@@ -67,65 +67,61 @@ export function Leaderboard({ gameId }: LeaderboardProps) {
   }, [gameId])
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden">
-      <div className="px-6 py-5 border-b border-white/5">
-        <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-          <Trophy className="w-5 h-5 text-yellow-400" />
-          Leaderboard
-        </h3>
-      </div>
+    <section className={styles.panel}>
+      <h2 className={styles.panelTitle}>
+        <Trophy size={19} aria-hidden="true" />
+        Leaderboard
+      </h2>
 
-      <div className="p-6">
+      <div className={styles.panelBody}>
         {errorMessage ? (
-          <p role="alert" className="py-8 text-sm text-red-300">{errorMessage}</p>
+          <p role="alert" className="py-8 text-sm text-red-800">{errorMessage}</p>
         ) : loading ? (
-          <div className="flex items-center justify-center py-8">
-            <div className="w-6 h-6 border-2 border-purple-500/30 border-t-purple-500 rounded-full animate-spin" />
+          <div role="status" aria-label="Loading leaderboard" className="flex items-center justify-center py-8">
+            <div className="w-6 h-6 border-2 border-stone-200 border-t-stone-600 rounded-full animate-spin" />
           </div>
         ) : entries.length === 0 ? (
-          <p className="text-sm text-white/50 text-center py-8">
+          <p className={styles.empty}>
             No scores yet. Be the first!
           </p>
         ) : (
-          <ScrollArea className="h-[400px]">
-            <div className="space-y-2">
-              {entries.map((entry, index) => (
-                <div
-                  key={entry.id}
-                  className={`flex items-center gap-3 p-3 rounded-lg transition-colors hover:bg-white/5 ${
-                    index < 3 ? 'bg-white/3' : ''
-                  }`}
-                >
-                  <RankBadge rank={index + 1} />
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium text-white truncate">
-                      {entry.username}
-                    </p>
-                    <p className="text-xs text-white/40">
-                      {formatDistanceToNow(new Date(entry.createdAt), {
-                        addSuffix: true,
-                      })}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className={`font-bold text-lg ${
-                      index === 0
-                        ? 'text-yellow-400'
-                        : index === 1
-                          ? 'text-gray-300'
-                          : index === 2
-                            ? 'text-orange-400'
-                            : 'text-white'
-                    }`}>
-                      {entry.score.toLocaleString()}
-                    </p>
-                  </div>
+          <ol aria-label="Leaderboard scores" className="max-h-96 overflow-y-auto space-y-2">
+            {entries.map((entry, index) => (
+              <li
+                key={entry.id}
+                className={`flex items-center gap-3 p-3 rounded-lg transition-colors hover:bg-stone-100 ${
+                  index < 3 ? 'bg-stone-100' : ''
+                }`}
+              >
+                <RankBadge rank={index + 1} />
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium text-stone-900 truncate">
+                    {entry.username}
+                  </p>
+                  <p className="text-xs text-stone-600">
+                    {formatDistanceToNow(new Date(entry.createdAt), {
+                      addSuffix: true,
+                    })}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </ScrollArea>
+                <div className="text-right">
+                  <p className={`font-bold text-lg ${
+                    index === 0
+                      ? 'text-amber-800'
+                      : index === 1
+                        ? 'text-slate-600'
+                        : index === 2
+                          ? 'text-orange-800'
+                          : 'text-stone-900'
+                  }`}>
+                    {entry.score.toLocaleString()}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         )}
       </div>
-    </div>
+    </section>
   )
 }

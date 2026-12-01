@@ -1,5 +1,7 @@
 'use client'
 import Link from 'next/link'
+import { BookOpen, Stamp, Award } from 'lucide-react'
+import styles from '@/app/play-pages.module.css'
 import { usePassport } from '@/hooks/use-passport'
 import { BADGES, dailyStreak, weeklyRecap } from '@/lib/passport'
 import type { GameMetadata } from '@/types/game'
@@ -47,52 +49,53 @@ export function Passport({ games }: { games: GameMetadata[] }) {
       b.date.localeCompare(a.date) || Number(a.practice) - Number(b.practice),
   )
   return (
-    <div className="space-y-10">
-      <section className="cafe-panel">
-        <p className="uppercase tracking-widest text-xs font-semibold text-amber-900/80 mb-2">
-          Your table at the café
-        </p>
-        <h1 className="text-4xl font-bold mb-2 text-stone-900">Game passport</h1>
-        <p className="font-medium text-stone-800">
-          {Object.keys(progress.stamps).length} stamps collected ·{' '}
-          {progress.badges.length} of {BADGES.length} badges
-        </p>
-        <p className="text-sm text-stone-600 mt-2">
-          Saved on this browser only. Clearing browser data removes your
-          passport. All games are always unlocked.
-        </p>
-        {progress.unavailable && (
-          <p role="status" className="mt-3 font-semibold text-amber-900 bg-amber-500/20 p-2.5 rounded-lg border border-amber-500/30">
-            Saving is unavailable. Progress may be lost when this page closes.
+    <div className={styles.passport}>
+      <section className={styles.cover}>
+        <BookOpen size={46} strokeWidth={1.5} aria-hidden="true" />
+        <div>
+          <h1>Game passport</h1>
+          <p className={styles.coverProgress}>
+            {Object.keys(progress.stamps).length} stamps collected · {progress.badges.length} of {BADGES.length} badges
           </p>
+          <p className={styles.coverNote}>
+            Play a game to collect its stamp. Your passport is saved in this browser.
+          </p>
+        </div>
+        {progress.unavailable && (
+          <p role="status" className={styles.coverNote}>Saving is unavailable. Progress may be lost when this page closes.</p>
         )}
       </section>
-      <section aria-label="Your stats" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <nav className={styles.jumpLinks} aria-label="Passport sections">
+        <a href="#milestones">Milestone badges</a>
+        <a href="#stamps">Game stamps</a>
+        <a href="#daily-history">Daily history</a>
+      </nav>
+      <section aria-label="Your stats" className={styles.stats}>
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl border border-white/10 bg-white/5 p-4 min-w-0"
+            className={styles.stat}
           >
-            <p className="text-xs uppercase tracking-wider font-semibold text-white/50">
+            <p className="text-xs uppercase tracking-wider font-semibold text-stone-600">
               {stat.label}
             </p>
-            <p className="text-2xl font-bold text-white mt-1 truncate" title={stat.value}>
+            <p className="text-2xl font-bold text-stone-900 mt-1 truncate" title={stat.value}>
               {stat.value}
             </p>
-            {stat.hint && <p className="text-sm text-amber-200/80">{stat.hint}</p>}
+            {stat.hint && <p className="text-sm text-emerald-800">{stat.hint}</p>}
           </div>
         ))}
       </section>
       {progress.loaded && (week.plays > 0 || week.lastWeekPlays > 0) && (
-        <section aria-labelledby="week-heading" className="rounded-xl border border-white/10 bg-white/5 p-5">
-          <h2 id="week-heading" className="text-2xl font-bold text-white">
+        <section aria-labelledby="week-heading" className={styles.week}>
+          <h2 id="week-heading" className="text-2xl font-bold text-stone-900">
             This week
           </h2>
-          <p className="text-sm text-white/50 mb-4">Since Monday {week.weekStart} (UTC)</p>
+          <p className="text-sm text-stone-600 mb-4">Since Monday {week.weekStart} (UTC)</p>
           {week.plays === 0 ? (
-            <p className="text-white/80">
+            <p className="text-stone-800">
               No rounds yet this week. Last week you started {week.lastWeekPlays}.{' '}
-              <Link href="/daily" className="underline text-amber-300 hover:text-amber-200 font-medium">
+              <Link href="/daily" className="underline text-orange-900 hover:text-orange-800 font-medium">
                 Start with today&apos;s daily
               </Link>
               .
@@ -100,30 +103,30 @@ export function Passport({ games }: { games: GameMetadata[] }) {
           ) : (
             <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
-                <dt className="text-xs uppercase tracking-wider font-semibold text-white/50">Rounds</dt>
-                <dd className="text-2xl font-bold text-white">{week.plays}</dd>
-                <dd className="text-sm text-amber-200/80">
+                <dt className="text-xs uppercase tracking-wider font-semibold text-stone-600">Rounds</dt>
+                <dd className="text-2xl font-bold text-stone-900">{week.plays}</dd>
+                <dd className="text-sm text-emerald-800">
                   {weekChange === 0
                     ? 'Same as last week'
                     : `${weekChange > 0 ? '+' : '−'}${Math.abs(weekChange)} vs last week`}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wider font-semibold text-white/50">Finished</dt>
-                <dd className="text-2xl font-bold text-white">{week.finished}</dd>
+                <dt className="text-xs uppercase tracking-wider font-semibold text-stone-600">Finished</dt>
+                <dd className="text-2xl font-bold text-stone-900">{week.finished}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wider font-semibold text-white/50">Games</dt>
-                <dd className="text-2xl font-bold text-white">{week.games}</dd>
+                <dt className="text-xs uppercase tracking-wider font-semibold text-stone-600">Games</dt>
+                <dd className="text-2xl font-bold text-stone-900">{week.games}</dd>
                 {week.newGames > 0 && (
-                  <dd className="text-sm text-amber-200/80">{week.newGames} new to you</dd>
+                  <dd className="text-sm text-emerald-800">{week.newGames} new to you</dd>
                 )}
               </div>
               <div className="min-w-0">
-                <dt className="text-xs uppercase tracking-wider font-semibold text-white/50">Favourite</dt>
-                <dd className="text-2xl font-bold text-white truncate">
+                <dt className="text-xs uppercase tracking-wider font-semibold text-stone-600">Favourite</dt>
+                <dd className="text-2xl font-bold text-stone-900 truncate">
                   {week.top ? (
-                    <Link href={`/games/${week.top.slug}`} className="hover:text-purple-300">
+                    <Link href={`/games/${week.top.slug}`} className="hover:text-orange-900">
                       {titles[week.top.slug] ?? week.top.title}
                     </Link>
                   ) : (
@@ -131,7 +134,7 @@ export function Passport({ games }: { games: GameMetadata[] }) {
                   )}
                 </dd>
                 {week.top && (
-                  <dd className="text-sm text-amber-200/80">
+                  <dd className="text-sm text-emerald-800">
                     {week.top.plays} round{week.top.plays === 1 ? '' : 's'}
                   </dd>
                 )}
@@ -142,16 +145,16 @@ export function Passport({ games }: { games: GameMetadata[] }) {
       )}
       {bests.length > 0 && (
         <section>
-          <h2 className="text-2xl font-bold text-white mb-4">Personal bests</h2>
+          <h2 className={styles.sectionTitle}>Personal bests</h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {bests.map(({ slug, best, title }) => (
               <li key={slug}>
                 <Link
                   href={`/games/${slug}`}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-amber-300/30 bg-amber-500/10 px-4 py-3 hover:border-amber-300 transition-colors"
+                  className={styles.bestRow}
                 >
-                  <span className="font-semibold text-white truncate">{title}</span>
-                  <span className="text-sm text-amber-200 font-medium shrink-0">{best.label}</span>
+                  <span className="font-semibold text-stone-900 truncate">{title}</span>
+                  <span className="text-sm text-emerald-800 font-medium shrink-0">{best.label}</span>
                 </Link>
               </li>
             ))}
@@ -159,27 +162,27 @@ export function Passport({ games }: { games: GameMetadata[] }) {
         </section>
       )}
       <section>
-        <h2 className="text-2xl font-bold text-white mb-4">Milestone badges</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <h2 id="milestones" className={styles.sectionTitle}>Milestone badges</h2>
+        <div className={styles.badgeGrid}>
           {BADGES.map(([id, title, description]) => (
             <div
               key={id}
-              className={`rounded-xl border p-4 transition-all ${progress.badges.includes(id) ? 'bg-amber-100 border-amber-300 text-stone-900 shadow-md shadow-amber-500/10' : 'bg-white/5 border-white/10 text-white/70 hover:border-white/20'}`}
+              className={styles.badge} data-earned={progress.badges.includes(id)}
             >
-              <span className={`text-xs uppercase tracking-wide font-semibold ${progress.badges.includes(id) ? 'text-amber-800' : 'text-white/40'}`}>
-                {progress.badges.includes(id) ? 'Earned' : 'To discover'}
+              <span className={styles.stampLabel}>
+                <Award size={16} aria-hidden="true" /> {progress.badges.includes(id) ? 'Earned' : 'To discover'}
               </span>
               <h3 className="font-bold mt-1 text-base">{title}</h3>
-              <p className={`text-sm mt-1 leading-relaxed ${progress.badges.includes(id) ? 'text-stone-700' : 'text-white/50'}`}>{description}</p>
+              <p className="text-sm mt-1 leading-relaxed text-stone-600">{description}</p>
               {!progress.badges.includes(id) && progress.badgeProgress[id].value > 0 && (
                 <>
                   <progress
-                    className="mt-3 h-1.5 w-full accent-amber-400"
+                    className="mt-3 h-1.5 w-full accent-emerald-800"
                     value={progress.badgeProgress[id].value}
                     max={progress.badgeProgress[id].goal}
                     aria-label={`${title} progress`}
                   />
-                  <p className="mt-1 text-xs text-amber-200/80">
+                  <p className="mt-1 text-xs text-emerald-800">
                     {progress.badgeProgress[id].value} / {progress.badgeProgress[id].goal}
                   </p>
                 </>
@@ -189,20 +192,20 @@ export function Passport({ games }: { games: GameMetadata[] }) {
         </div>
       </section>
       <section>
-        <h2 className="text-2xl font-bold text-white mb-4">Game stamps</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <h2 id="stamps" className={styles.sectionTitle}>Game stamps</h2>
+        <div className={styles.stampGrid}>
           {games.map((game) => (
             <Link
               key={game.slug}
               href={`/games/${game.slug}`}
-              className={`group rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${progress.stamps[game.slug] ? 'border-amber-300/60 bg-amber-500/10 hover:border-amber-300 hover:shadow-amber-500/10' : 'border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/10'}`}
+              className={styles.stamp} data-earned={Boolean(progress.stamps[game.slug])}
             >
-              <span className={`text-xs font-semibold uppercase tracking-wider ${progress.stamps[game.slug] ? 'text-amber-300' : 'text-white/50 group-hover:text-white/80'}`}>
-                {progress.stamps[game.slug] ? '✓ Stamped' : 'Try this game'}
+              <span className={styles.stampLabel}>
+                <Stamp size={15} aria-hidden="true" /> {progress.stamps[game.slug] ? '✓ Stamped' : 'Try this game'}
               </span>
-              <h3 className="font-bold mt-1 text-white group-hover:text-purple-300 transition-colors">{game.title}</h3>
+              <h3 className="font-bold mt-1 text-stone-900 group-hover:text-orange-900 transition-colors">{game.title}</h3>
               {progress.bests[game.slug] && (
-                <p className="text-sm text-amber-200/80 mt-1 font-medium">
+                <p className="text-sm text-emerald-800 mt-1 font-medium">
                   Best: {progress.bests[game.slug].label}
                 </p>
               )}
@@ -211,11 +214,11 @@ export function Passport({ games }: { games: GameMetadata[] }) {
         </div>
       </section>
       <section>
-        <h2 className="text-2xl font-bold text-white mb-4">Daily history</h2>
+        <h2 id="daily-history" className={styles.sectionTitle}>Daily history</h2>
         {!history.length ? (
-          <p className="text-white/70">
+          <p className="text-stone-700">
             Your first brew is waiting.{' '}
-            <Link href="/daily" className="underline text-amber-300 hover:text-amber-200 font-medium">
+            <Link href="/daily" className="underline text-orange-900 hover:text-orange-800 font-medium">
               Play the daily challenge
             </Link>
             .
@@ -226,13 +229,13 @@ export function Passport({ games }: { games: GameMetadata[] }) {
               <Link
                 href={`/daily?date=${date}`}
                 key={`${date}-${practice}`}
-                className="group block rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 p-4 transition-all"
+                className={styles.historyRow}
               >
-                <p className="font-semibold text-white group-hover:text-purple-300 transition-colors">
+                <p className="font-semibold text-stone-900 group-hover:text-orange-900 transition-colors">
                   {date} · {day.title}
                   {practice ? ' · Practice' : ''}
                 </p>
-                <p className="text-sm text-white/60 mt-0.5">
+                <p className="text-sm text-stone-600 mt-0.5">
                   {day.best?.label ?? 'No finished result yet'} · {day.attempts}{' '}
                   attempts
                 </p>

@@ -2,12 +2,13 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useRouter } from 'next/navigation'
 import type { DailyChallenge } from '@/lib/daily'
+import styles from '@/app/play-pages.module.css'
 import { usePassport } from '@/hooks/use-passport'
 import { dailyStreak } from '@/lib/passport'
 const subscribe = () => () => {}
 export function DailyIntro({ challenge }: { challenge: DailyChallenge }) {
-  const router = useRouter(),
-    progress = usePassport()
+  const router = useRouter()
+  const progress = usePassport()
   const hydrated = useSyncExternalStore(
     subscribe,
     () => true,
@@ -30,21 +31,14 @@ export function DailyIntro({ challenge }: { challenge: DailyChallenge }) {
   )
   const doneToday = progress.finishedDates.includes(challenge.date)
   return (
-    <div className="space-y-3">
-      <p className="font-semibold text-stone-800">
-        {challenge.date} ·{' '}
-        {challenge.practice
-          ? 'Past challenge · practice'
-          : 'Today’s shared challenge'}{' '}
-        · Unlimited retries
-      </p>
-      <p className="text-sm text-stone-700 leading-relaxed">
+    <div className={styles.panelBody}>
+      <p>
         {
           {
             'coffee-connections':
-              'Today’s shared puzzle: complete the connection in as few rotations as possible.',
+              'Complete the connection in as few rotations as possible.',
             'pastry-blocks':
-              'A fixed sequence of 30 pastries. Your highest score wins; no available placement ends the round early.',
+              'Place the shared sequence of 30 pastries and earn the highest score you can. The round ends if the next pastry cannot fit.',
             'cup-stack':
               'Stack up to 30 layers. Height wins first, then remaining width breaks ties.',
             'sugar-orbit':
@@ -52,31 +46,23 @@ export function DailyIntro({ challenge }: { challenge: DailyChallenge }) {
           }[challenge.slug]
         }
       </p>
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <p className="text-sm font-medium px-3 py-1.5 rounded-lg bg-amber-900/10 text-stone-900 border border-amber-900/15">
-          {day?.best
-            ? `Your best: ${day.best.label}`
-            : 'Finish a round to save your first result.'}
+      <div className={styles.record}>
+        <h3>Your daily record</h3>
+        <p>{day?.best ? `Your best: ${day.best.label}` : 'Finish a round to save your first result.'}
           {day && ` · ${day.attempts} attempts`}
         </p>
         {hydrated && !challenge.practice && (
-          <p className="text-sm font-medium px-3 py-1.5 rounded-lg bg-orange-500/15 text-orange-950 border border-orange-700/20">
-            {streak.current > 0
-              ? `🔥 ${streak.current}-day streak${doneToday ? '' : ' · finish today to keep it'}`
-              : '🔥 Finish today to start a streak'}
-          </p>
+          <p>{streak.current > 0
+            ? `${streak.current}-day streak${doneToday ? '' : ' · finish today to keep it'}`
+            : 'Finish today to start a streak.'}</p>
         )}
-        <p className="text-sm px-3 py-1.5 rounded-lg bg-amber-900/5 text-stone-700 border border-amber-900/10">
-          Next daily:{' '}
-          {hydrated
-            ? new Date(challenge.nextReset).toLocaleString(undefined, {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-              })
-            : '00:00 UTC'}{' '}
-          (your local time).
-        </p>
       </div>
+      <p className={styles.detail}>Unlimited retries. Results stay in this browser.</p>
+      <p className={styles.detail}>
+        Next daily: {hydrated
+          ? new Date(challenge.nextReset).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+          : '00:00 UTC'}{hydrated && ' (your local time)'}.
+      </p>
       {expired && (
         <p>
           A new challenge is ready. Your current run stays with its original

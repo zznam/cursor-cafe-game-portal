@@ -1,12 +1,66 @@
 /* Game controls stay outside the canvas and remain usable at phone sizes. */
-.game-shell { display: flex; flex-direction: column; min-width: 0; }
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #192c30;
+  color: #fff9e9;
+  border: 1px solid #243d3f;
+  border-radius: 14px;
+}
 .game-shell:fullscreen { overflow: auto; max-width: none; padding: 12px; }
 .game-shell:fullscreen .game-viewport { width: min(100%, 900px); margin: auto; max-height: 75dvh; }
 .game-viewport { position: relative; width: 100%; }
 .game-scroll { position: absolute; inset: 0; overscroll-behavior: contain; }
 .game-canvas { position: absolute; inset: 0; outline: none; }
 .game-canvas canvas { display: block; touch-action: none; }
-.game-overlay { position: absolute; inset: 0; z-index: 20; background: #111827f5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; text-align: center; overflow: auto; }
+.game-lobby { min-height: 320px; max-height: clamp(320px, 52svh, 480px); }
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 12px;
+  overflow: auto;
+  padding: clamp(16px, 4vw, 40px);
+  background-color: #162c31;
+  background-image: radial-gradient(#52676775 1px, transparent 1px);
+  background-size: 16px 16px;
+  text-align: center;
+}
+.game-welcome {
+  isolation: isolate;
+  justify-content: safe end;
+  align-items: flex-start;
+  text-align: left;
+}
+.game-cover { object-fit: cover; z-index: -2; }
+.game-welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, #13262a 0%, #13262af8 28%, #13262ab0 60%, #13262a18 90%);
+  pointer-events: none;
+}
+.game-ready-title { font-size: clamp(1.6rem, 4vw, 2.7rem); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+.game-instructions { max-width: 46ch; color: #e0e6dc; font-size: .9375rem; line-height: 1.5; }
+.game-control-label { color: #ffbe89; font: 700 .8rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 3px; }
+.game-shell .cafe-control { background: #2c4243; border-color: #718484; color: #fff9e9; border-radius: 8px; }
+.game-shell .cafe-control:hover { background: #3c5655; }
+.game-shell .cafe-control[aria-pressed="true"] { background: #d9e4d5; color: #1d312e; }
+.game-shell .cafe-control.primary { background: #ffd2a4; color: #27312f; border-color: #ffd2a4; }
+.game-shell .cafe-control.primary:hover { background: #ffe2be; }
+.game-overlay .cafe-control.primary { min-width: 120px; font-size: 1rem; }
+.game-shell .cafe-control:focus-visible { outline-color: #ffce91; }
+@media (max-width: 480px), (max-height: 500px) {
+  .game-overlay { padding: 12px; gap: 8px; }
+  .game-welcome { padding: 18px; }
+}
 .cafe-control { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid #a78bfa66; background: #292334; color: #fff6df; font-size: 14px; font-weight: 600; touch-action: manipulation; user-select: none; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; }
 .cafe-control:hover { background: #463750; border-color: #a78bfaaa; }
 .cafe-control:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }

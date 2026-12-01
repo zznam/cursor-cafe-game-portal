@@ -1,12 +1,16 @@
 'use client'
-import { useState, useTransition } from 'react'
+
+import { useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
+import { ChevronDown, Gamepad2, Search, Shuffle, SlidersHorizontal } from 'lucide-react'
 import { GameCard } from '@/components/game-card'
-import { Gamepad2 } from 'lucide-react'
 import { getGames } from '@/lib/api'
 import type { GameMetadata } from '@/types/game'
 import type { CatalogFilters } from '@/lib/server/catalog'
+import styles from './library.module.css'
+
 const PAGE_SIZE = 24
+
 export function GamesGrid({
   games,
   categories,
@@ -19,226 +23,194 @@ export function GamesGrid({
   total: number
 }) {
   const router = useRouter()
+  const form = useRef<HTMLFormElement>(null)
   const [navigating, startTransition] = useTransition()
-  const navigate = (url: string) => startTransition(() => router.push(url))
-  const [items, setItems] = useState(games),
-    [loading, setLoading] = useState(false),
-    [error, setError] = useState('')
+  const [items, setItems] = useState(games)
+  const [loading, setLoading] = useState<'more' | 'random' | null>(null)
+  const [error, setError] = useState<{ text: string; action?: 'more' | 'random' }>()
+  const advancedCount = [filters.duration, filters.mood, filters.touch].filter(value => value !== undefined).length
+  const [expanded, setExpanded] = useState(advancedCount > 0)
+
+  const busy = Boolean(loading || navigating)
+
   function query(overrides: Record<string, string> = {}) {
-    const value = new URLSearchParams()
-    for (const [key, item] of Object.entries(filters))
-      if (!['limit', 'offset'].includes(key) && item !== undefined)
-        value.set(key, String(item))
-    for (const [key, item] of Object.entries(overrides)) {
-      if (item) value.set(key, item)
-      else value.delete(key)
+    const params = new URLSearchParams()
+    for (const [key, value] of Object.entries(filters)) {
+      if (key !== 'limit' && key !== 'offset' && value !== undefined) params.set(key, String(value))
     }
-    return value
+    for (const [key, value] of Object.entries(overrides)) {
+      if (value) params.set(key, value)
+      else params.delete(key)
+    }
+    return params
   }
+
+  function navigate(params: URLSearchParams) {
+    startTransition(() => router.push(params.size ? `/games?${params}` : '/games', { scroll: false }))
+  }
+
+  function clear() {
+    form.current?.reset()
+    setExpanded(false)
+    setError(undefined)
+    navigate(new URLSearchParams())
+  }
+
   async function more() {
-    setLoading(true)
-    setError('')
+    setLoading('more')
+    setError(undefined)
     try {
-      const next = await getGames({
-        ...filters,
-        limit: PAGE_SIZE,
-        offset: items.length,
-      })
-      setItems((previous) => [
-        ...previous,
-        ...next.filter((item) => !previous.some((old) => old.id === item.id)),
-      ])
+      const next = await getGames({ ...filters, limit: PAGE_SIZE, offset: items.length })
+      setItems(previous => [...previous, ...next.filter(item => !previous.some(old => old.id === item.id))])
     } catch {
-      setError('Could not load games. Please try again.')
+      setError({ text: 'Could not load more games.', action: 'more' })
     } finally {
-      setLoading(false)
+      setLoading(null)
     }
   }
+
   async function surprise() {
-    setLoading(true)
-    setError('')
+    setLoading('random')
+    setError(undefined)
     try {
       const response = await fetch(`/api/games/random?${query()}`)
       if (!response.ok) throw new Error('Could not choose a game.')
       const game: GameMetadata | null = await response.json()
-      if (game) router.push(`/games/${game.slug}`)
-      else setError('No matching games. Try clearing a filter.')
+      if (game) startTransition(() => router.push(`/games/${game.slug}`))
+      else setError({ text: 'No matching games. Try clearing a filter.' })
     } catch {
-      setError('Could not choose a game. Please try again.')
+      setError({ text: 'Could not choose a game.', action: 'random' })
     } finally {
-      setLoading(false)
+      setLoading(null)
     }
   }
+
   return (
     <>
+      <div className={styles.heading}>
+        <div>
+          <h1>All Games</h1>
+          <p>Find a game for your next coffee break.</p>
+        </div>
+        <button className={styles.secondary} type="button" disabled={busy || !total} onClick={surprise}>
+          <Shuffle aria-hidden="true" /> {loading === 'random' ? 'Choosing a game…' : 'Surprise me'}
+        </button>
+      </div>
+
       <form
-        className="mb-8 p-5 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm space-y-4 shadow-lg shadow-black/20"
-        onSubmit={(event) => {
+        ref={form}
+        className={styles.searchForm}
+        role="search"
+        aria-label="Filter the game catalog"
+        onSubmit={event => {
           event.preventDefault()
-          const data = new FormData(event.currentTarget),
-            next = query()
-          for (const [key, value] of data.entries()) {
-            if (String(value).trim()) next.set(key, String(value).trim())
-            else next.delete(key)
-          }
-          navigate(`/games?${next}`)
+          const values = Object.fromEntries(new FormData(event.currentTarget))
+          const overrides = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, String(value).trim()]))
+          navigate(query(overrides))
         }}
       >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider">
-            Search
-            <input
-              name="search"
-              defaultValue={filters.search ?? ''}
-              maxLength={80}
-              className="discovery-field mt-1.5"
-              placeholder="Find your next favorite"
-            />
+        <div className={styles.fields}>
+          <label className={styles.searchLabel}>
+            <span>Search</span>
+            <span className={styles.searchInput}>
+              <Search aria-hidden="true" />
+              <input type="search" name="search" defaultValue={filters.search ?? ''} maxLength={80} placeholder="Game name or keyword" />
+            </span>
           </label>
-          <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider">
-            Mood
-            <select
-              aria-label="Mood"
-              name="mood"
-              defaultValue={filters.mood ?? ''}
-              className="discovery-field mt-1.5"
-            >
-              <option value="">Any mood</option>
-              {['Relaxed', 'Focused', 'Energetic'].map((m) => (
-                <option key={m}>{m}</option>
-              ))}
-            </select>
-          </label>
-          <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider">
-            Session length
-            <select
-              aria-label="Session length"
-              name="duration"
-              defaultValue={filters.duration ?? ''}
-              className="discovery-field mt-1.5"
-            >
-              <option value="">Any length</option>
-              <option value="quick">Up to 3 minutes</option>
-              <option value="short">4–5 minutes</option>
-              <option value="long">Over 5 minutes</option>
-            </select>
-          </label>
-          <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider">
-            Input support
-            <select
-              aria-label="Input support"
-              name="touch"
-              defaultValue={
-                filters.touch === undefined ? '' : String(filters.touch)
-              }
-              className="discovery-field mt-1.5"
-            >
-              <option value="">Any input</option>
-              <option value="true">Touch friendly</option>
-              <option value="false">Keyboard / mouse only</option>
-            </select>
-          </label>
-          <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider">
-            Sort by
-            <select
-              aria-label="Sort by"
-              name="sort"
-              defaultValue={filters.sort ?? ''}
-              className="discovery-field mt-1.5"
-              onChange={(event) => event.currentTarget.form?.requestSubmit()}
-            >
-              <option value="">Most played</option>
-              <option value="rating">Top rated</option>
-              <option value="newest">Newest</option>
-              <option value="title">A–Z</option>
-            </select>
-          </label>
-        </div>
-        <div className="flex flex-wrap gap-3 pt-1">
-          <button
-            className="cafe-control primary transition-transform hover:scale-[1.02]"
-            type="submit"
-            disabled={navigating}
-          >
-            Find games
-          </button>
           <button
             type="button"
-            className="cafe-control transition-transform hover:scale-[1.02]"
-            disabled={navigating}
-            onClick={() => navigate('/games')}
+            className={styles.disclose}
+            aria-expanded={expanded}
+            aria-controls="advanced-game-filters"
+            onClick={() => setExpanded(!expanded)}
           >
-            Reset filters
+            <SlidersHorizontal aria-hidden="true" /> Filters{advancedCount > 0 && ` (${advancedCount})`}
           </button>
-          <button
-            type="button"
-            disabled={loading || navigating}
-            className="cafe-control transition-transform hover:scale-[1.02]"
-            onClick={() => void surprise()}
-          >
-            Surprise me
-          </button>
+          <div id="advanced-game-filters" className={styles.advanced} data-expanded={expanded}>
+            <label>
+              <span>Mood</span>
+              <select name="mood" defaultValue={filters.mood ?? ''}>
+                <option value="">Any mood</option>
+                {['Relaxed', 'Focused', 'Energetic'].map(mood => <option key={mood}>{mood}</option>)}
+              </select>
+            </label>
+            <label>
+              <span>Session length</span>
+              <select name="duration" defaultValue={filters.duration ?? ''}>
+                <option value="">Any length</option>
+                <option value="quick">Up to 3 minutes</option>
+                <option value="short">4–5 minutes</option>
+                <option value="long">Over 5 minutes</option>
+              </select>
+            </label>
+            <label>
+              <span>Input support</span>
+              <select name="touch" defaultValue={filters.touch === undefined ? '' : String(filters.touch)}>
+                <option value="">Any input</option>
+                <option value="true">Touch friendly</option>
+                <option value="false">Keyboard / mouse only</option>
+              </select>
+            </label>
+          </div>
+          <button className={styles.primary} type="submit" disabled={busy}>Find games</button>
         </div>
       </form>
-      <div className="flex flex-wrap gap-2 mb-6" aria-label="Game categories">
-        {['', ...categories].map((category) => (
+
+      <div className={styles.categories} role="group" aria-label="Game categories">
+        {['', ...categories].map(category => (
           <button
             key={category}
+            type="button"
             aria-pressed={(filters.category ?? '') === category}
-            disabled={navigating}
-            onClick={() => navigate(`/games?${query({ category })}`)}
-            className={`px-4 min-h-11 py-2 rounded-full font-medium text-sm transition-all duration-200 ${(filters.category ?? '') === category ? 'bg-white text-purple-700 shadow-md shadow-purple-500/20 font-semibold scale-105' : 'bg-white/10 text-white/80 hover:bg-white/15 hover:text-white'}`}
+            disabled={busy}
+            onClick={() => navigate(query({ category }))}
           >
             {category || 'All'}
           </button>
         ))}
       </div>
-      <p className="mb-4 text-sm text-white/70" role="status">
-        {loading || navigating
-          ? 'Loading games…'
-          : `${items.length} of ${total} games ready to play`}
-      </p>
+
+      <div className={styles.resultsBar}>
+        <p role="status">{busy ? 'Loading games…' : `${items.length} of ${total} games ready to play`}</p>
+        {query().size > 0 && <button className={styles.reset} disabled={busy} onClick={clear}>Reset filters</button>}
+        <label className={styles.sort}>
+          Sort by
+          <select
+            aria-label="Sort by"
+            value={filters.sort ?? 'popular'}
+            disabled={busy}
+            onChange={event => navigate(query({ sort: event.target.value }))}
+          >
+            <option value="popular">Most played</option>
+            <option value="rating">Top rated</option>
+            <option value="newest">Newest</option>
+            <option value="title">A–Z</option>
+          </select>
+        </label>
+      </div>
+
       {error && (
-        <p role="alert" className="mb-4 text-red-300 bg-red-500/10 border border-red-500/20 p-3 rounded-lg">
-          {error}{' '}
-          <button className="underline font-medium hover:text-red-200" onClick={() => void more()}>
-            Retry
-          </button>
+        <p role="alert" className={styles.alert}>
+          {error.text}{' '}
+          {error.action && <button onClick={error.action === 'random' ? surprise : more}>Retry</button>}
         </p>
       )}
-      {!items.length ? (
-        <div className="text-center py-16 px-4 bg-white/5 border border-white/10 rounded-2xl max-w-md mx-auto my-8">
-          <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4 text-white/60">
-            <Gamepad2 className="w-6 h-6" />
-          </div>
-          <p className="text-lg font-medium text-white mb-1">No games match these filters.</p>
-          <p className="text-sm text-white/50 mb-5">Try relaxing your search terms or picking another category.</p>
-          <button
-            className="cafe-control"
-            disabled={navigating}
-            onClick={() => navigate('/games')}
-          >
-            Clear all filters
-          </button>
+      {items.length ? (
+        <div className={styles.grid} aria-busy={busy}>
+          {items.map(game => <GameCard key={game.id} game={game} />)}
         </div>
       ) : (
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-          aria-busy={loading || navigating}
-        >
-          {items.map((game) => (
-            <GameCard key={game.id} game={game} />
-          ))}
+        <div className={styles.empty}>
+          <Gamepad2 aria-hidden="true" />
+          <h2>No games match these filters.</h2>
+          <p>Try a shorter search or choose another category.</p>
+          <button className={styles.primary} disabled={busy} onClick={clear}>Clear all filters</button>
         </div>
       )}
       {items.length < total && (
-        <div className="mt-10 text-center">
-          <button
-            disabled={loading || navigating}
-            className="cafe-control px-6 py-2.5 transition-transform hover:scale-[1.02]"
-            onClick={() => void more()}
-          >
-            {loading ? 'Loading…' : 'Load more games'}
+        <div className={styles.pagination}>
+          <button className={styles.secondary} disabled={busy} onClick={more}>
+            {loading === 'more' ? 'Loading…' : 'Load more games'} <ChevronDown aria-hidden="true" />
           </button>
         </div>
       )}

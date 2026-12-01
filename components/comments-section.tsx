@@ -1,7 +1,7 @@
 'use client'
 
+import styles from '@/app/play-pages.module.css'
 import { useEffect, useState } from 'react'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { MessageSquare, Send, User } from 'lucide-react'
 import { getComments, submitComment } from '@/lib/api'
 import { Comment } from '@/types/game'
@@ -47,33 +47,36 @@ export function CommentsSection({ gameId }: CommentsSectionProps) {
   }
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden">
-      <div className="px-6 py-5 border-b border-white/5">
-        <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-          <MessageSquare className="w-5 h-5 text-purple-400" />
-          Comments
-          {comments.length > 0 && (
-            <span className="text-sm font-normal text-white/40">
-              ({comments.length})
-            </span>
-          )}
-        </h3>
-      </div>
+    <section className={styles.panel}>
+      <h2 className={styles.panelTitle}>
+        <MessageSquare size={19} aria-hidden="true" />
+        Comments
+        {comments.length > 0 && (
+          <span className="text-sm font-normal text-stone-600">({comments.length})</span>
+        )}
+      </h2>
 
-      <div className="p-6">
-        {errorMessage && <p role="alert" className="mb-4 text-red-300">{errorMessage}</p>}
-        <div className="space-y-3 mb-6">
+      <div className={styles.panelBody}>
+        {errorMessage && <p role="alert" className="mb-4 text-red-800">{errorMessage}</p>}
+        <form className="space-y-3" onSubmit={(event) => {
+          event.preventDefault()
+          void handleSubmit()
+        }}>
+          <label className={styles.fieldLabel} htmlFor="comment-name">Your name</label>
           <input
+            id="comment-name"
+            autoComplete="nickname"
             type="text"
-            aria-label="Your name"
             maxLength={30}
             placeholder="Your name"
             disabled={submitting}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full h-10 rounded-lg bg-white/5 border border-white/10 px-4 text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500/50 transition-colors"
+            className={styles.field}
           />
+          <label className={styles.fieldLabel} htmlFor="comment-text">Comment</label>
           <textarea
+            id="comment-text"
             aria-label="Write a comment"
             maxLength={2000}
             placeholder="Write a comment..."
@@ -81,60 +84,58 @@ export function CommentsSection({ gameId }: CommentsSectionProps) {
             value={content}
             onChange={(e) => setContent(e.target.value)}
             rows={3}
-            className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500/50 transition-colors resize-none"
+            className={styles.field}
           />
           <button
-            onClick={handleSubmit}
+            type="submit"
             disabled={!username.trim() || !content.trim() || submitting}
-            className="w-full py-2.5 px-4 rounded-lg bg-purple-600 text-white font-medium text-sm transition-all hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-purple-600 flex items-center justify-center gap-2"
+            className={styles.formAction}
           >
             <Send className="w-4 h-4" />
             {submitting ? 'Posting...' : 'Post Comment'}
           </button>
-        </div>
+        </form>
 
-        <div className="border-t border-white/10 pt-6">
+        <div className="border-t border-stone-300 pt-6">
           {loading ? (
-            <div className="flex items-center justify-center py-8">
-              <div className="w-6 h-6 border-2 border-purple-500/30 border-t-purple-500 rounded-full animate-spin" />
+            <div role="status" aria-label="Loading comments" className="flex items-center justify-center py-8">
+              <div className="w-6 h-6 border-2 border-stone-200 border-t-stone-600 rounded-full animate-spin" />
             </div>
           ) : comments.length === 0 ? (
-            <p className="text-sm text-white/50 text-center py-8">
+            <p className={styles.empty}>
               No comments yet. Be the first to comment!
             </p>
           ) : (
-            <ScrollArea className="h-[400px]">
-              <div className="space-y-3">
-                {comments.map((comment) => (
-                  <div
-                    key={comment.id}
-                    className="p-4 rounded-lg bg-white/3 border border-white/5 space-y-2"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-purple-500/20 flex items-center justify-center">
-                          <User className="w-3.5 h-3.5 text-purple-300" />
-                        </div>
-                        <p className="font-medium text-white text-sm">
-                          {comment.username}
-                        </p>
+            <ul aria-label="Posted comments" className="max-h-96 overflow-y-auto space-y-3">
+              {comments.map((comment) => (
+                <li
+                  key={comment.id}
+                  className="p-4 rounded-lg bg-stone-100 border border-stone-300 space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 rounded-full bg-stone-200 flex items-center justify-center">
+                        <User className="w-3.5 h-3.5 text-stone-700" />
                       </div>
-                      <p className="text-xs text-white/30">
-                        {formatDistanceToNow(new Date(comment.createdAt), {
-                          addSuffix: true,
-                        })}
+                      <p className="font-medium text-stone-900 text-sm">
+                        {comment.username}
                       </p>
                     </div>
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      {comment.content}
+                    <p className="text-xs text-stone-600">
+                      {formatDistanceToNow(new Date(comment.createdAt), {
+                        addSuffix: true,
+                      })}
                     </p>
                   </div>
-                ))}
-              </div>
-            </ScrollArea>
+                  <p className="text-sm text-stone-700 leading-relaxed break-words">
+                    {comment.content}
+                  </p>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </div>
-    </div>
+    </section>
   )
 }

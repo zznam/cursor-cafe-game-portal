@@ -2,27 +2,31 @@
 
 @layer base {
   :root {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 271.5 81.3% 55.9%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 271.5 81.3% 55.9%;
+    --background: 48 38% 95%;
+    --foreground: 150 9% 14%;
+    --card: 44 50% 98%;
+    --card-foreground: 150 9% 14%;
+    --popover: 44 50% 98%;
+    --popover-foreground: 150 9% 14%;
+    --primary: 11 65% 43%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 46 23% 89%;
+    --secondary-foreground: 150 9% 14%;
+    --muted: 46 23% 89%;
+    --muted-foreground: 150 5% 34%;
+    --accent: 13 59% 91%;
+    --accent-foreground: 13 66% 30%;
+    --destructive: 0 65% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 13% 78%;
+    --input: 45 13% 70%;
+    --ring: 169 53% 29%;
     --radius: 0.5rem;
-    color-scheme: dark;
+    --paper: #f7f5ed;
+    --ink: #202623;
+    --tomato: #b7472e;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    color-scheme: light;
   }
 
   * {
@@ -61,115 +65,15 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.game-portal-bg {
-  background: linear-gradient(135deg, #0f0a1a 0%, #1a0d35 25%, #261250 50%, #1a0d35 75%, #0f0a1a 100%);
-  background-attachment: fixed;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.03);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.4);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.6);
-}
-
-@supports (scrollbar-color: auto) {
-  * {
-    scrollbar-color: rgba(139, 92, 246, 0.4) rgba(255, 255, 255, 0.03);
-    scrollbar-width: thin;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 8px rgba(139, 92, 246, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
-}
-
-.animate-slide-up {
-  animation: slideUp 0.5s ease-out forwards;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 2s ease-in-out infinite;
-}
-
-/* Selection color */
-::selection {
-  background: rgba(139, 92, 246, 0.4);
-  color: white;
+:focus-visible { outline: 3px solid #198474; outline-offset: 3px; }
+::selection { background: #ffd397; color: #202623; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .animate-fade-in { animation: fadeIn .2s ease-out; }
 }

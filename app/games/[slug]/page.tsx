@@ -2,17 +2,17 @@ import { siteUrl } from '@/lib/server/config'
 import { getGameBySlug, getGames, type CatalogFilters } from '@/lib/server/catalog'
 import { GameCard } from '@/components/game-card'
 import { GamePlayer } from '@/components/game-player'
+import { gameCoverUrl } from '@/lib/game-cover'
 import { Leaderboard } from '@/components/leaderboard'
 import { RatingSystem } from '@/components/rating-system'
 import { CommentsSection } from '@/components/comments-section'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { GAME_CONTROLS } from '@/lib/game-controls'
 import { ShareResult } from '@/components/share-result'
-import { ArrowLeft, Share2, Star, Play, ExternalLink } from 'lucide-react'
+import { ChevronLeft, Share2, Star, Play, ExternalLink, Clock3, Gamepad2 } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
+import styles from '@/app/play-pages.module.css'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,141 +44,72 @@ export default async function GamePage({
   const twitterShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Play ${game.title} at Cursor Café`)}&url=${encodeURIComponent(shareUrl)}`
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <Link
-        href="/games"
-        className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors mb-6"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Back to Games
+    <div className={styles.page}>
+      <Link href="/games" className={styles.back}>
+        <ChevronLeft size={16} aria-hidden="true" /> Back to Games
       </Link>
-
-      {game.bannerUrl && (
-        <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8">
-          <Image
-            src={game.bannerUrl}
-            alt={game.title}
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent" />
+      <header className={styles.gameHeading}>
+        <div className={styles.meta}>
+          <span className={styles.category}>{game.category}</span>
+          {game.sessionMinutes && <span><Clock3 size={15} /> {game.sessionMinutes} min</span>}
+          <span><Gamepad2 size={16} /> {game.touch ? 'Touch + desktop' : 'Keyboard / mouse'}</span>
         </div>
-      )}
+        <h1>{game.title}</h1>
+        <p id="game-description" className={styles.description}>{game.description}</p>
+      </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 min-w-0 space-y-6">
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
-              <div>
-                <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">
-                  {game.title}
-                </h1>
-                <p className="text-white/70">by {game.developerName}</p>
-              </div>
-              <Badge className="text-sm px-3 py-1.5 shrink-0 self-start">
-                {game.category}
-              </Badge>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 md:gap-6 mb-4">
-              <div className="flex items-center gap-2">
-                <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                <span className="text-white font-medium">
-                  {game.averageRating > 0
-                    ? game.averageRating.toFixed(1)
-                    : 'New'}
-                </span>
-                <span className="text-white/50 text-sm">
-                  ({game.totalRatings} ratings)
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Play className="w-5 h-5 text-white/80" />
-                <span className="text-white font-medium">
-                  {game.playCount.toLocaleString()} plays
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 mb-4">
-              {game.tags.map((tag) => (
-                <Badge
-                  key={tag}
-                  variant="secondary"
-                  className="bg-white/10 text-white/80 border-white/10"
-                >
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-
-            <p className="text-white/85 leading-relaxed mb-5">
-              {game.description}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3">
-              {game.developerUrl && (
-                <a href={game.developerUrl} target="_blank" rel="noopener noreferrer">
-                  <Button
-                    variant="outline"
-                    className="gap-2 bg-white/5 text-white border-white/20 hover:bg-white/15"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    Developer Website
-                  </Button>
-                </a>
-              )}
-
-              <Button
-                variant="outline"
-                className="gap-2 bg-white/5 text-white border-white/20 hover:bg-white/15"
-                asChild
-              >
-                <a
-                  href={twitterShareUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Share2 className="w-4 h-4" />
-                  Share on X
-                </a>
-              </Button>
-              <ShareResult
-                text={`Play ${game.title} at Cursor Café: ${shareUrl}`}
-                label="Share link"
-              />
-            </div>
-          </div>
-
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-1 sm:p-4 md:p-6 border border-white/20">
-            <GamePlayer
-              packageName={game.packageName}
-              gameId={game.id}
-              gameSlug={game.slug}
-              category={game.category}
-              title={controlsTitle}
-              controls={controlsList}
-            />
-          </div>
-
+          <GamePlayer
+            packageName={game.packageName}
+            gameId={game.id}
+            gameSlug={game.slug}
+            cover={gameCoverUrl(game)}
+            category={game.category}
+            title={controlsTitle}
+            controls={controlsList}
+          />
           <CommentsSection gameId={game.id} />
         </div>
 
-        <div className="space-y-6">
+        <aside className="space-y-6 min-w-0" aria-label="Game information and scores">
+          <section className={styles.panel} aria-labelledby="about-game">
+            {game.bannerUrl && (
+              <div className={styles.banner}>
+                <Image src={game.bannerUrl} alt="" fill sizes="(min-width: 1024px) 360px, 100vw" className="object-cover" />
+              </div>
+            )}
+            <h2 id="about-game" className={styles.panelTitle}>About this game</h2>
+            <div className={styles.panelBody}>
+              <p>By <strong>{game.developerName}</strong></p>
+              <div className={styles.metrics}>
+                <span><Star size={16} /> {game.averageRating > 0 ? game.averageRating.toFixed(1) : 'New'} ({game.totalRatings} ratings)</span>
+                <span><Play size={15} /> {game.playCount.toLocaleString()} plays</span>
+              </div>
+              {game.tags.length > 0 && (
+                <ul className={styles.tags} aria-label="Game tags">
+                  {game.tags.map(tag => <li key={tag}>{tag}</li>)}
+                </ul>
+              )}
+              <div className={styles.actions}>
+                <ShareResult text={`Play ${game.title} at Cursor Café: ${shareUrl}`} label="Share link" />
+                <a href={twitterShareUrl} target="_blank" rel="noopener noreferrer"><Share2 size={15} /> Share on X</a>
+                {game.developerUrl && (
+                  <a href={game.developerUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={15} /> Developer Website</a>
+                )}
+              </div>
+            </div>
+          </section>
           <Leaderboard gameId={game.id} />
           <RatingSystem gameId={game.id} />
-        </div>
+        </aside>
       </div>
 
       {related.length > 0 && (
         <section className="mt-12" aria-labelledby="related-heading">
-          <h2 id="related-heading" className="text-2xl font-bold text-white mb-5">
-            More like this
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {related.map((item) => (
-              <GameCard key={item.id} game={item} />
-            ))}
+          <h2 id="related-heading" className={styles.sectionTitle}>More like this</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {related.map(item => <GameCard key={item.id} game={item} />)}
           </div>
         </section>
       )}
