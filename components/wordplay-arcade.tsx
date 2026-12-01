@@ -361,7 +361,12 @@ export function WordplayArcade({
     busy.current = true
     setPending(true)
     try {
-      await addMove(current.run.id, current.state.stage, value)
+      await addMove(
+        current.run.id,
+        current.state.stage,
+        current.state.history.length,
+        value,
+      )
       setError('')
     } catch (e) {
       setError((e as Error).message)

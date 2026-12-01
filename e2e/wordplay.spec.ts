@@ -185,25 +185,109 @@ test('archived UTC circuit advances through all three playable boards and restor
   ).toBeVisible()
 })
 
-test('two open tabs reject stale moves and converge on the same saved board', async ({
-  page,
-  context,
-}) => {
-  await page.goto('/wordplay?from=TINT&to=HINT')
-  await page.getByRole('button', { name: 'Play shared ladder' }).click()
-  await expect(
-    page.getByRole('heading', { name: 'Word ladder', exact: true }),
-  ).toBeVisible()
-  const second = await context.newPage()
-  await second.goto(page.url())
-  await expect(second.getByRole('textbox', { name: 'Next word' })).toBeVisible()
-  await Promise.all(
-    [page, second].map((tab) => word(tab, 'Next word', 'Play word', 'HINT')),
+for (const [first, competing] of [
+  ['HINT', 'HINT'],
+  ['MINT', 'LINT'],
+]) {
+  test(
+    'two open tabs reject a stale ' +
+      competing +
+      ' submission and preserve the winning branch',
+    async ({ page, context }) => {
+      await page.goto('/wordplay?from=TINT&to=HINT')
+      await page.getByRole('button', { name: 'Play shared ladder' }).click()
+      await expect(
+        page.getByRole('heading', { name: 'Word ladder', exact: true }),
+      ).toBeVisible()
+      const second = await context.newPage()
+      await second.goto(page.url())
+      const tabs = [page, second]
+      await Promise.all(
+        tabs.map((tab, index) =>
+          tab
+            .getByRole('textbox', { name: 'Next word' })
+            .fill(index === 0 ? first : competing),
+        ),
+      )
+
+      const runId = new URL(page.url()).hash.slice('#run='.length)
+      const acquired = Promise.withResolvers<void>()
+      const release = Promise.withResolvers<void>()
+      await page.exposeFunction('holdWordplayLock', () => {
+        acquired.resolve()
+        return release.promise
+      })
+      const lock = page.evaluate(
+        (name) =>
+          navigator.locks.request(name, () => {
+            return (
+              window as unknown as { holdWordplayLock(): Promise<void> }
+            ).holdWordplayLock()
+          }),
+        'cafe:wordplay:v1:' + runId,
+      )
+
+      try {
+        await Promise.race([acquired.promise, lock])
+        // Queue the winning move first and hold both submissions on the same revision.
+        for (const tab of tabs) {
+          await tab
+            .getByRole('textbox', { name: 'Next word' })
+            .evaluate((input) => {
+              const form = (input as HTMLInputElement).form
+              if (!form) throw new Error('The board has no move form')
+              form.requestSubmit()
+            })
+          await expect(
+            tab.getByRole('group', { name: 'Board controls' }),
+          ).toHaveAttribute('aria-busy', 'true')
+        }
+      } finally {
+        release.resolve()
+        await lock
+      }
+
+      const expected = [first]
+      if (first !== 'HINT') {
+        // LINT is legal after both TINT and MINT. It must never cross the revision boundary.
+        await expect(second.getByRole('main').getByRole('alert')).toContainText(
+          'Another tab already played',
+        )
+        for (const tab of tabs) {
+          await expect(
+            tab.getByRole('listitem').filter({ hasText: first }),
+          ).toBeVisible()
+          await expect(
+            tab.getByRole('listitem').filter({ hasText: competing }),
+          ).toHaveCount(0)
+        }
+        await word(page, 'Next word', 'Play word', 'HINT')
+        expected.push('HINT')
+      }
+
+      for (const tab of tabs) {
+        await expect(
+          tab.getByRole('heading', { name: 'Round complete' }),
+        ).toBeVisible()
+        await expect(
+          tab.getByText(
+            expected.length === 1
+              ? '1 of 1 board solved in 1 move.'
+              : '1 of 1 board solved in 2 moves.',
+          ),
+        ).toBeVisible()
+      }
+      const recorded = await page.evaluate(
+        (id) =>
+          Object.entries(localStorage)
+            .filter(([key]) => key.startsWith('cafe:wordplay:v1:move:'))
+            .map(([, raw]) => JSON.parse(raw))
+            .filter((move) => move.run === id)
+            .sort((a, b) => a.at - b.at)
+            .map((move) => move.input),
+        runId,
+      )
+      expect(recorded).toEqual(expected)
+    },
   )
-  for (const tab of [page, second]) {
-    await expect(
-      tab.getByRole('heading', { name: 'Round complete' }),
-    ).toBeVisible()
-    await expect(tab.getByText(/1 of 1 board solved in 1 moves?/)).toBeVisible()
-  }
-})
+}
