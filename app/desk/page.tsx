@@ -4,6 +4,30 @@ import styles from './desk.module.css'
 export const metadata = { title: 'Player desk — Cursor Café' }
 const stations = [
   {
+    href: '/wordplay',
+    title: 'Word arcade',
+    text: 'Solve word ladders, break ciphers and race a previous run.',
+    cover: '/art/covers/word-scramble-rush.webp',
+  },
+  {
+    href: '/warehouse',
+    title: 'Crate workshop',
+    text: 'Route crates into place, then build and share a puzzle of your own.',
+    cover: '/art/covers/dungeon-crawler-miner.webp',
+  },
+  {
+    href: '/tournaments',
+    title: 'Tournament director',
+    text: 'Seed entrants, schedule matches and record results for your event.',
+    cover: '/art/covers/retro-hoops.webp',
+  },
+  {
+    href: '/scoreboards',
+    title: 'Public records room',
+    text: 'Explore public arcade scores, cabinet records and close rivalries.',
+    cover: '/art/covers/neon-hoverboard-rider.webp',
+  },
+  {
     href: '/collections',
     title: 'Collections',
     text: 'Build shelves of games and plan a session for the time you have.',
@@ -34,7 +58,7 @@ export default function DeskPage() {
       <div className={styles.head}>
         <h1>Player desk</h1>
         <p>
-          Plan your next round or take a closer look at the games you’ve played.
+          Play a puzzle, organize a tournament, or explore your arcade history.
         </p>
       </div>
       <div className={styles.tileGallery}>
