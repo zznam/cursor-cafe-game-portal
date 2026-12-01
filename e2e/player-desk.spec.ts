@@ -16,7 +16,10 @@ test('player desk links all stations; recommendations, taste votes, snoozes and 
   await expect(
     page.getByRole('heading', { name: 'Player desk', exact: true }),
   ).toBeVisible()
-  for (const path of ['/collections', '/challenges', '/discover', '/journal'])
+  for (const path of [
+    '/wordplay', '/warehouse', '/tournaments', '/scoreboards',
+    '/collections', '/challenges', '/discover', '/journal',
+  ])
     await expect(page.locator(`main a[href="${path}"]`)).toBeVisible()
   await page.getByRole('link', { name: /Discovery desk/ }).click()
   await expect(

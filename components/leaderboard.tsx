@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import styles from '@/app/play-pages.module.css'
 import { useEffect, useState } from 'react'
 import { Trophy, Medal } from 'lucide-react'
@@ -9,6 +10,7 @@ import { formatDistanceToNow } from 'date-fns'
 
 interface LeaderboardProps {
   gameId: string
+  gameSlug?: string
 }
 
 function RankBadge({ rank }: { rank: number }) {
@@ -40,7 +42,7 @@ function RankBadge({ rank }: { rank: number }) {
   )
 }
 
-export function Leaderboard({ gameId }: LeaderboardProps) {
+export function Leaderboard({ gameId, gameSlug }: LeaderboardProps) {
   const [entries, setEntries] = useState<LeaderboardEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
@@ -121,6 +123,7 @@ export function Leaderboard({ gameId }: LeaderboardProps) {
             ))}
           </ol>
         )}
+        {gameSlug && <Link className={styles.formAction} href={'/scoreboards?view=cabinet&game=' + encodeURIComponent(gameSlug)}>Explore cabinet records</Link>}
       </div>
     </section>
   )

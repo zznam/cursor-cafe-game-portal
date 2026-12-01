@@ -14,7 +14,7 @@ export const primaryLinks = [
 ]
 
 export function isActivePath(pathname: string, href: string) {
-  if (href === '/desk' && ['/discover', '/journal', '/collections', '/challenges'].some(path => pathname === path || pathname.startsWith(path + '/'))) return true
+  if (href === '/desk' && ['/discover', '/journal', '/collections', '/challenges', '/tournaments', '/scoreboards', '/warehouse', '/wordplay'].some(path => pathname === path || pathname.startsWith(path + '/'))) return true
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 }
 

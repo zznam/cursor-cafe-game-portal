@@ -2,6 +2,7 @@ import { siteUrl } from '@/lib/server/config'
 import { getGameBySlug, getGames, type CatalogFilters } from '@/lib/server/catalog'
 import { GameCard } from '@/components/game-card'
 import { GamePlayer } from '@/components/game-player'
+import { supportsLeaderboard } from '@/lib/game-score'
 import { gameCoverUrl } from '@/lib/game-cover'
 import { Leaderboard } from '@/components/leaderboard'
 import { RatingSystem } from '@/components/rating-system'
@@ -100,7 +101,7 @@ export default async function GamePage({
               </div>
             </div>
           </section>
-          <Leaderboard gameId={game.id} />
+          <Leaderboard gameId={game.id} gameSlug={supportsLeaderboard(game.slug) ? game.slug : undefined} />
           <RatingSystem gameId={game.id} />
         </aside>
       </div>
