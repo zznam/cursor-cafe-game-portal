@@ -157,6 +157,7 @@ test('session planner optimizes, shuffles, resumes an actual play and branches a
     page.getByRole('link', { name: 'Launch Pastry Blocks' }),
   ).toBeVisible()
   await page.getByRole('button', { name: 'Skip this game' }).click()
+  await expect(page.getByRole('status')).toHaveText('Skipped Pastry Blocks.')
   await page.reload()
   await page.getByRole('link', { name: 'Launch Cup Stack' }).click()
   await expect(page).toHaveURL(/\/games\/cup-stack/)

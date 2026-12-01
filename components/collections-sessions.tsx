@@ -279,8 +279,10 @@ export function CollectionSessions({
               <button
                 className={styles.second}
                 onClick={() =>
-                  void updateSession(active.id, (session) =>
-                    changeQueue(session, next.slug, 'skip', at()),
+                  void updateSession(
+                    active.id,
+                    (session) => changeQueue(session, next.slug, 'skip', at()),
+                    `Skipped ${next.title}.`,
                   )
                 }
               >

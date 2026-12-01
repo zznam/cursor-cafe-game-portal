@@ -50,6 +50,8 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
   const [preview, setPreview] = useState<Recipe>()
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const [pendingEdits, setPendingEdits] = useState(0)
+  const status = pendingEdits ? 'Saving changes…' : notice
   const played = new Set(Object.keys(passport.stamps))
   const sampler = [
     'coffee-connections',
@@ -64,6 +66,7 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
   const tab = view === 'sessions' || view === 'history' ? view : 'shelves'
 
   const save: LibraryEdit = async (change, message = '') => {
+    setPendingEdits((count) => count + 1)
     try {
       await editLibrary(change)
       setError('')
@@ -75,6 +78,8 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
         err instanceof Error ? err.message : 'Could not save that change.',
       )
       return false
+    } finally {
+      setPendingEdits((count) => count - 1)
     }
   }
   async function create(recipe: Recipe) {
@@ -153,8 +158,8 @@ export function CollectionsWorkspace({ games }: { games: ShelfGame[] }) {
           </Link>
         ))}
       </nav>
-      <div aria-live="polite">
-        {notice && <p className={styles.notice}>{notice}</p>}
+      <div role="status">
+        {status && <p className={styles.notice}>{status}</p>}
       </div>
       {error && (
         <p className={styles.alert} role="alert">
