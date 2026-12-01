@@ -70,8 +70,8 @@
   align-items: end;
   gap: .85rem;
 }
-.fields label { display: grid; gap: .4rem; min-width: 0; }
-.fields label > span:first-child {
+.fields .searchLabel, .filterField { display: grid; gap: .4rem; min-width: 0; }
+.searchLabel > span:first-child, .filterField label {
   font: 650 .75rem/1.2 var(--mono, monospace);
   letter-spacing: .075em;
   text-transform: uppercase;

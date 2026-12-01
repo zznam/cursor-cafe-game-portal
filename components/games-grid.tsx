@@ -127,30 +127,30 @@ export function GamesGrid({
             <SlidersHorizontal aria-hidden="true" /> Filters{advancedCount > 0 && ` (${advancedCount})`}
           </button>
           <div id="advanced-game-filters" className={styles.advanced} data-expanded={expanded}>
-            <label>
-              <span>Mood</span>
-              <select name="mood" defaultValue={filters.mood ?? ''}>
+            <div className={styles.filterField}>
+              <label htmlFor="catalog-mood">Mood</label>
+              <select id="catalog-mood" name="mood" defaultValue={filters.mood ?? ''}>
                 <option value="">Any mood</option>
                 {['Relaxed', 'Focused', 'Energetic'].map(mood => <option key={mood}>{mood}</option>)}
               </select>
-            </label>
-            <label>
-              <span>Session length</span>
-              <select name="duration" defaultValue={filters.duration ?? ''}>
+            </div>
+            <div className={styles.filterField}>
+              <label htmlFor="catalog-duration">Session length</label>
+              <select id="catalog-duration" name="duration" defaultValue={filters.duration ?? ''}>
                 <option value="">Any length</option>
                 <option value="quick">Up to 3 minutes</option>
                 <option value="short">4–5 minutes</option>
                 <option value="long">Over 5 minutes</option>
               </select>
-            </label>
-            <label>
-              <span>Input support</span>
-              <select name="touch" defaultValue={filters.touch === undefined ? '' : String(filters.touch)}>
+            </div>
+            <div className={styles.filterField}>
+              <label htmlFor="catalog-touch">Input support</label>
+              <select id="catalog-touch" name="touch" defaultValue={filters.touch === undefined ? '' : String(filters.touch)}>
                 <option value="">Any input</option>
                 <option value="true">Touch friendly</option>
                 <option value="false">Keyboard / mouse only</option>
               </select>
-            </label>
+            </div>
           </div>
           <button className={styles.primary} type="submit" disabled={busy}>Find games</button>
         </div>

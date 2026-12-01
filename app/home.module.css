@@ -4,7 +4,7 @@
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b272a 24%, #0b272afc 32%, #0b272adc 41%, #0b272a74 50%, transparent 61%); }
 .heroContent { width: 54%; padding: 2.3rem clamp(1.5rem, 3.7vw, 3.8rem); }
 .kicker { display: flex; align-items: center; gap: .55rem; color: #f4bc76; font: 700 .78rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
-.hero h1 { margin: .9rem 0 .8rem; font-weight: 800; font-size: clamp(3.2rem, 5.65vw, 5.3rem); letter-spacing: -.06em; line-height: .98; }
+.hero h1 { margin: .9rem 0 .8rem; font-weight: 760; font-size: clamp(3.2rem, 5.65vw, 5.3rem); letter-spacing: -.045em; line-height: .98; }
 .hero h1 span { color: #ffc786; }
 .heroIntro { max-width: 25rem; color: #dce6db; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.5; }
 .heroActions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
@@ -45,8 +45,8 @@
   .heroContent { width: 100%; padding: 1.6rem 1.45rem clamp(9.8rem, 38vw, 14rem); }
   .hero h1 { font-size: clamp(3.1rem, 11vw, 4.25rem); }
   .heroIntro { max-width: 24rem; }
-  .heroActions { margin-top: 1.1rem; }
-  .heroActions a { padding-inline: .8rem; font-size: .92rem; }
+  .heroActions { margin-top: 1.1rem; gap: .45rem; }
+  .heroActions a { padding-inline: .65rem; gap: .4rem; font-size: .92rem; }
   .shortcutGrid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
