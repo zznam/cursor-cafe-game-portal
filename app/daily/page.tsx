@@ -1,10 +1,30 @@
 import Link from 'next/link'
+import { Coffee } from 'lucide-react'
 import { dailyChallenge } from '@/lib/daily'
 import { getGameBySlug } from '@/lib/server/catalog'
 import { GamePlayer } from '@/components/game-player'
+import { gameCoverUrl } from '@/lib/game-cover'
 import { GAME_CONTROLS } from '@/lib/game-controls'
 import { DailyIntro } from '@/components/daily-intro'
+import styles from '@/app/play-pages.module.css'
+
 export const dynamic = 'force-dynamic'
+
+function DailyUnavailable({ invalidDate = false }: { invalidDate?: boolean }) {
+  return (
+    <div className={styles.page}>
+      <div className={styles.notice}>
+        <Coffee size={32} aria-hidden="true" />
+        <h1 className={styles.sectionTitle}>{invalidDate ? 'Choose a valid challenge date' : 'The daily is brewing'}</h1>
+        <p>{invalidDate ? 'Choose today or a past date to play a challenge.' : 'Today’s game is unavailable. Pick a game from the library while it brews.'}</p>
+        <Link className={styles.formAction} href={invalidDate ? '/daily' : '/games'}>
+          {invalidDate ? 'Play today’s daily' : 'Browse games'}
+        </Link>
+      </div>
+    </div>
+  )
+}
+
 export default async function DailyPage({
   searchParams,
 }: {
@@ -15,62 +35,37 @@ export default async function DailyPage({
   try {
     challenge = dailyChallenge(date)
   } catch {
-    return (
-      <div className="container mx-auto px-4 py-16 max-w-lg text-center">
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
-          <h1 className="text-2xl font-bold text-white mb-3">Choose a valid challenge date</h1>
-          <p className="text-white/60 mb-5">The date provided does not have a challenge record.</p>
-          <Link href="/daily" className="inline-block px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-medium transition-colors">
-            Play today’s daily
-          </Link>
-        </div>
-      </div>
-    )
+    return <DailyUnavailable invalidDate />
   }
   const game = await getGameBySlug(challenge.slug)
-  if (!game)
-    return (
-      <div className="container mx-auto px-4 py-16 max-w-lg text-center">
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
-          <h1 className="text-2xl font-bold text-white mb-3">The daily is brewing</h1>
-          <p className="text-white/70 mb-5">Today’s game is not available yet. Please check back soon.</p>
-          <Link href="/games" className="inline-block px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium transition-colors">
-            Browse games
-          </Link>
-        </div>
-      </div>
-    )
+  if (!game) return <DailyUnavailable />
+
   return (
-    <div className="max-w-3xl mx-auto px-3 py-8 space-y-6">
-      <section className="cafe-panel">
-        <p className="uppercase tracking-widest text-xs font-semibold text-amber-900/80 mb-2">
-          A little ritual, every day
-        </p>
-        <h1 className="text-4xl font-bold mb-1 text-stone-900">Daily brew</h1>
-        <h2 className="text-xl font-semibold mb-4 text-amber-950">{game.title}</h2>
-        <DailyIntro key={challenge.date} challenge={challenge} />
-      </section>
-      <GamePlayer
-        key={challenge.date}
-        packageName={game.packageName}
-        gameId={game.id}
-        gameSlug={game.slug}
-        title={game.title}
-        category={game.category}
-        daily={challenge}
-        controls={GAME_CONTROLS[game.slug]?.controls}
-      />
-      <p className="text-sm text-white/70">
-        Results stay in this browser.{' '}
-        <Link href="/passport" className="underline">
-          Visit your passport
-        </Link>{' '}
-        or{' '}
-        <Link href={`/games/${game.slug}`} className="underline">
-          try a fresh normal round
-        </Link>
-        .
-      </p>
+    <div className={styles.page}>
+      <header className={styles.dailyHeading}>
+        <div>
+          <p className={styles.micro}><Coffee size={17} aria-hidden="true" /> {challenge.practice ? 'Past challenge · practice' : 'Today’s shared challenge'}</p>
+          <h1>Daily brew</h1>
+        </div>
+        <time className={styles.date} dateTime={challenge.date}>
+          {new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(challenge.date))}
+        </time>
+      </header>
+      <div className={styles.dailyGrid}>
+        <div className="min-w-0">
+          <GamePlayer key={challenge.date} packageName={game.packageName} gameId={game.id}
+            gameSlug={game.slug} title={game.title} category={game.category} cover={gameCoverUrl(game)}
+            daily={challenge} controls={GAME_CONTROLS[game.slug]?.controls} />
+        </div>
+        <section className={styles.panel}>
+          <h2 className={styles.panelTitle}>{game.title}</h2>
+          <DailyIntro key={challenge.date} challenge={challenge} />
+          <div className={styles.dailyFooter}>
+            <Link href="/passport">Visit your passport</Link>
+            <Link href={`/games/${game.slug}`}>Try a fresh normal round</Link>
+          </div>
+        </section>
+      </div>
     </div>
   )
 }

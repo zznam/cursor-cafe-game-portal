@@ -1,0 +1,62 @@
+.page { padding-block: clamp(1.1rem, 2.3vw, 2.2rem) clamp(3rem, 6vw, 6rem); }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(335px, 31vw, 430px); background: #0b272a; border: 1px solid #183536; border-radius: 15px; color: #fff8e9; }
+.hero img.heroArt { position: absolute; inset: 0 0 0 auto !important; width: 68% !important; height: 100%; object-fit: cover; object-position: 61% 59%; z-index: -2; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b272a 24%, #0b272afc 32%, #0b272adc 41%, #0b272a74 50%, transparent 61%); }
+.heroContent { width: 54%; padding: 2.3rem clamp(1.5rem, 3.7vw, 3.8rem); }
+.kicker { display: flex; align-items: center; gap: .55rem; color: #f4bc76; font: 700 .78rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+.hero h1 { margin: .9rem 0 .8rem; font-weight: 760; font-size: clamp(3.2rem, 5.65vw, 5.3rem); letter-spacing: -.045em; line-height: .98; }
+.hero h1 span { color: #ffc786; }
+.heroIntro { max-width: 25rem; color: #dce6db; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.5; }
+.heroActions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+.heroActions a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 45px; padding: .65rem 1.1rem; border-radius: 6px; font-weight: 650; font-size: .98rem; }
+.heroPrimary { background: #ffbc79; color: #2e221a; border: 1px solid #ffcd95; box-shadow: 0 3px #986142; }
+.heroPrimary:hover { background: #ffd095; }
+.heroSecondary { color: #fff5dd; background: #153238dd; border: 1px solid #72837a; }
+.heroSecondary:hover { background: #284448; }
+.hero a:focus-visible { outline-color: #fff; }
+.section { margin-top: clamp(2.25rem, 3.3vw, 3.3rem); }
+.sectionHead, .sectionTitle { display: flex; align-items: center; }
+.sectionHead { justify-content: space-between; gap: .75rem; margin-bottom: 1.2rem; }
+.sectionTitle { gap: .65rem; }
+.sectionTitle h2 { font-size: clamp(1.65rem, 2.5vw, 2.25rem); font-weight: 750; letter-spacing: -.055em; line-height: 1.1; }
+.titleIcon { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid #e4c6a8; border-radius: 9px; background: #f6e5ce; color: #9c4b23; }
+.libraryLink { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .8rem; background: #fffdf7; border: 1px solid #cccbbb; border-radius: 6px; color: #40483f; font-size: .88rem; font-weight: 600; }
+.libraryLink:hover { background: #eeeae0; }
+.gameGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 1.6vw, 1.4rem); }
+.shortcutGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.2rem; }
+.shortcut { display: flex; align-items: center; gap: 1rem; padding: clamp(1rem, 2vw, 1.6rem); background: #e6ebdb; border: 1px solid #c6cfb6; border-radius: 10px; color: #263d2f; }
+.shortcut:nth-child(2) { background: #f5e7d9; border-color: #deccbb; color: #59392c; }
+.shortcut > svg { flex-shrink: 0; margin-left: auto; }
+.shortcutIcon { flex-shrink: 0; display: grid; place-items: center; width: 47px; height: 47px; background: #fffc; border-radius: 9px; }
+.shortcut h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.035em; }
+.shortcut p { font-size: .98rem; }
+.shortcut:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
+.page .tabs { display: flex; flex-wrap: wrap; justify-content: flex-start; width: auto; height: auto; gap: .4rem; margin: 0 0 1rem; padding: 0; background: transparent; }
+.page .tab { padding: .45rem .8rem; min-height: 38px; background: #fffdf7; border: 1px solid #cbcabe; border-radius: 6px; color: #495047; }
+.page .tab[data-state='active'] { background: #263d38; border-color: #263d38; color: white; }
+@media (max-width: 930px) {
+  .gameGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heroContent { width: 58%; }
+}
+@media (max-width: 650px) {
+  .hero { align-items: flex-start; min-height: 0; }
+  .hero img.heroArt { width: 100% !important; height: 54% !important; inset: auto 0 0 !important; object-position: 65% 60%; }
+  .hero::before { background: linear-gradient(180deg, #0b272a 45%, #0b272acc 52%, transparent 69%); }
+  .heroContent { width: 100%; padding: 1.6rem 1.45rem clamp(9.8rem, 38vw, 14rem); }
+  .hero h1 { font-size: clamp(3.1rem, 11vw, 4.25rem); }
+  .heroIntro { max-width: 24rem; }
+  .heroActions { margin-top: 1.1rem; gap: .45rem; }
+  .heroActions a { padding-inline: .65rem; gap: .4rem; font-size: .92rem; }
+  .shortcutGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .gameGrid { grid-template-columns: 1fr; }
+  .sectionHead { margin-bottom: .85rem; }
+  .titleIcon { width: 30px; height: 30px; }
+  .libraryLink { padding: .35rem .6rem; font-size: .82rem; }
+}
+.recentLink { display: flex; align-items: center; gap: .9rem; min-height: 66px; padding: .7rem 1rem; background: #fffdf7; border: 1px solid #cfcebf; border-radius: 8px; }
+.recentLink > svg { flex-shrink: 0; color: var(--tomato); }
+.recentLink strong { font-weight: 600; }
+.recentLink small { display: block; color: #61665d; }
+.recentLink:hover { border-color: var(--tomato); }
