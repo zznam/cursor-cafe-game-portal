@@ -14,6 +14,8 @@ A Next.js 16 / React 19 portal for Phaser browser games, with search, category b
   Progress stays in this browser; clearing browser data removes it.
 - `/games`: mood, estimated session length, device support, and category filters,
   plus a “Surprise me” choice across the complete matching catalog.
+- Open `/desk` to plan play sessions, build challenges, discover games, or review
+  past rounds. The player tools use local passport activity. [Collections and sessions](docs/collections-features.md) · [Challenge Studio](docs/challenge-features.md) · [Discovery and journal](docs/player-desk-features.md).
 - `/favorites`: a personal shelf of saved games, stored in this browser.
 - Finished rounds save personal bests and offer score submission for games that
   rank higher scores first. Hexagon Match 3 has 20-move rounds and matches along

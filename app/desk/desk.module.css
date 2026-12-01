@@ -1,0 +1,339 @@
+.page {
+  width: min(1180px, calc(100% - clamp(2rem, 8vw, 7rem)));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.75rem) 0 5rem;
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+.head h1 {
+  font-size: clamp(2.25rem, 6vw, 4.1rem);
+  font-weight: 770;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.head p,
+.detail {
+  color: #515a51;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 36px;
+  gap: 0.24rem;
+  color: #675c50;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.panel {
+  border: 1px solid #c9cabe;
+  border-radius: 12px;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  background: #fffdf7;
+  min-width: 0;
+}
+.panel h2,
+.sectionTitle {
+  font-weight: 720;
+  letter-spacing: -0.033em;
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  line-height: 1.25;
+}
+.panel + .panel,
+.section {
+  margin-top: 1.1rem;
+}
+.panel h2 + p,
+.sectionTitle + p {
+  margin-top: 0.4rem;
+}
+.controls,
+.tabs {
+  display: flex;
+  gap: 0.65rem;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.controls label,
+.field {
+  display: grid;
+  gap: 0.25rem;
+  color: #374237;
+  font-weight: 600;
+  font-size: 0.92rem;
+  max-width: 100%;
+}
+.controls select,
+.controls input,
+.field textarea,
+.field input,
+.field select {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.52rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #7a8374;
+  background: #fffef9;
+  color: #202623;
+  font: inherit;
+  font-weight: 450;
+}
+.button,
+.tabs button,
+.smallLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 42px;
+  border: 1px solid #7a8374;
+  border-radius: 6px;
+  padding: 0.45rem 0.8rem;
+  color: #334238;
+  background: #faf8ed;
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+.button:hover,
+.smallLink:hover,
+.tabs button:hover {
+  background: #e9ebe1;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.tabs {
+  gap: 0.4rem;
+  border-bottom: 1px solid #c9cabe;
+  padding: 0 0 1rem;
+  margin: 1rem 0 1.25rem;
+}
+.tabs button[aria-pressed='true'],
+.button[aria-pressed='true'] {
+  background: #26423b;
+  color: #fffdf2;
+  border-color: #26423b;
+}
+.list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #deded1;
+  overflow-wrap: anywhere;
+}
+.row > div:first-child {
+  flex: 1 1 14rem;
+}
+.row h3,
+.row strong,
+.pick h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.row small,
+.pick small {
+  display: block;
+  color: #586255;
+  font-size: 0.85rem;
+}
+.empty,
+.status {
+  margin: 0.8rem 0;
+  color: #52604f;
+}
+.status:empty {
+  display: none;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+.table td,
+.table th {
+  padding: 0.6rem;
+  border-bottom: 1px solid #dbdccf;
+  vertical-align: top;
+}
+.table th {
+  font-weight: 650;
+  color: #334438;
+}
+.picks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+.pick {
+  border: 1px solid #c9cabe;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fffdf6;
+  padding-bottom: 0.65rem;
+}
+.pick img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.pick h3,
+.pick p,
+.pick small {
+  margin: 0.45rem 0.75rem;
+}
+.pick a:hover h3 {
+  text-decoration: underline;
+}
+.pick button {
+  margin: 0.25rem 0.75rem;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.3rem;
+  max-width: 36rem;
+  margin-top: 0.65rem;
+}
+.calendar button {
+  min-height: 40px;
+  border: 1px solid #c9cabe;
+  border-radius: 5px;
+  font-size: 0.875rem;
+  color: #586255;
+}
+.calendar button[data-active='true'] {
+  border-color: #9ab0a1;
+  background: #e3eee1;
+  color: #214332;
+  cursor: pointer;
+  font-weight: 700;
+}
+.calendar span {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #586255;
+}
+.note {
+  display: grid;
+  gap: 0.6rem;
+  width: min(100%, 36rem);
+  margin: 0.65rem 0;
+}
+@media (max-width: 700px) {
+  .picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .picks {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tileGallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.875rem, 1.8vw, 1.25rem);
+}
+.tileStation {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #202623;
+  background: #fffdf7;
+  border: 1px solid #bbbfb1;
+  border-radius: 12px;
+  box-shadow: 0 2px #282e2415;
+}
+.tileStation:hover,
+.tileStation:focus-visible {
+  border-color: #8d543c;
+}
+.tileStation:hover h2,
+.tileStation:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.tileArt {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #203c38;
+}
+.tileArt img {
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.tileCaption {
+  display: grid;
+  gap: 0.45rem;
+  padding: clamp(1rem, 1.8vw, 1.35rem);
+}
+.tileCaption h2 {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.tileCaption p {
+  color: #515a51;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@media (max-width: 999px) {
+  .tileGallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 619px) {
+  .tileGallery {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .tileStation {
+    display: grid;
+    grid-template-columns: clamp(64px, 22vw, 88px) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .tileArt {
+    aspect-ratio: auto;
+    min-height: 94px;
+  }
+  .tileCaption {
+    gap: 0.25rem;
+    padding: 0.8rem;
+  }
+  .tileCaption p {
+    font-size: 0.9375rem;
+  }
+}

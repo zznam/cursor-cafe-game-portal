@@ -1,0 +1,249 @@
+.page {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 60px) 0 80px;
+  color: #202623;
+  display: grid;
+  gap: 24px;
+}
+.content {
+  display: grid;
+  gap: 24px;
+  scroll-margin-top: 16px;
+}
+.content:focus {
+  outline: none;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 32px);
+  background: #203c38;
+  color: #fff9e9;
+  border-radius: 13px;
+  padding: clamp(20px, 4vw, 45px);
+}
+.hero svg {
+  color: #ffcb93;
+  flex: none;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.hero p {
+  margin-top: 8px;
+  color: #dce6da;
+}
+.tabs,
+.controls,
+.topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tabs {
+  border-bottom: 1px solid #c8cabe;
+}
+.tabs a {
+  padding: 11px 12px;
+  font-weight: 650;
+  border-bottom: 3px solid transparent;
+}
+.tabs a[aria-current],
+.tabs a:hover {
+  border-color: #aa452b;
+  color: #8f3721;
+}
+.page h2 {
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.page h3 {
+  font-size: 1.18rem;
+  font-weight: 740;
+  line-height: 1.25;
+}
+.grid {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: stretch;
+}
+.page section:has(> .grid) > h2 {
+  margin-bottom: 14px;
+}
+.card,
+.current {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(16px, 2.6vw, 26px);
+  border: 1px solid #cbcdc0;
+  border-radius: 10px;
+  background: #fffef8;
+}
+.card p,
+.stageList p {
+  color: #505a50;
+  overflow-wrap: anywhere;
+}
+.kicker,
+.topline strong {
+  font: 700 0.8125rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: #98412c;
+}
+.topline {
+  justify-content: space-between;
+}
+.page button,
+.controls a,
+.current > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: fit-content;
+  padding: 8px 13px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  border: 1px solid #78816f;
+  background: #f7f6ed;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.page button:hover,
+.controls a:hover {
+  background: #e8ecdf;
+}
+.page .primary {
+  color: #fffaf2;
+  background: #a53d26;
+  border-color: #933821;
+}
+.page .primary:hover {
+  background: #88311d;
+}
+.page button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.page label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.925rem;
+  font-weight: 620;
+  min-width: 0;
+}
+.page input:not([type='checkbox']),
+.page select,
+.page textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #78816f;
+  background: #fffef9;
+  border-radius: 6px;
+  color: #202623;
+  padding: 8px 11px;
+  font-size: 1rem;
+}
+.page select {
+  appearance: auto;
+}
+.page input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  accent-color: #225e50;
+}
+.page fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #d3d5c8;
+  border-radius: 6px;
+}
+.page legend {
+  padding-inline: 6px;
+  font-weight: 700;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  max-height: 220px;
+  overflow: auto;
+}
+.choices label,
+.page .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.stageList {
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+.stageList li,
+.row {
+  padding-block: 12px;
+  border-bottom: 1px solid #d3d5c8;
+}
+.stageList li > * + * {
+  margin-top: 5px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+.row:hover {
+  color: #8d371f;
+}
+.current {
+  background: #ebefe3;
+  border-color: #b6c7af;
+}
+.current progress {
+  width: min(100%, 460px);
+  height: 10px;
+  accent-color: #36674d;
+}
+.hint {
+  font-size: 0.875rem;
+}
+.error {
+  padding: 12px 16px;
+  background: #f8e3d5;
+  color: #762b1f;
+  border-radius: 6px;
+}
+.card .result {
+  color: #275537;
+  font-weight: 700;
+}
+@media (max-width: 500px) {
+  .hero {
+    align-items: flex-start;
+  }
+  .hero svg {
+    width: 24px;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .tabs a {
+    padding-inline: 8px;
+  }
+}

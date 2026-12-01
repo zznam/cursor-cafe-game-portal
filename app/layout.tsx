@@ -42,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div className="footer-links" aria-label="More from the café">
                 <Link href="/games">All Games</Link>
                 <Link href="/daily">Daily Brew</Link>
+                <Link href="/desk">Player desk</Link>
                 <Link href="/passport">Game Passport</Link>
                 <Link href="/favorites">My Favorites</Link>
                 <Link href="/contribute">Contribute a Game</Link>

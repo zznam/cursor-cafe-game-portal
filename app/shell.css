@@ -44,7 +44,7 @@
 .action-primary:hover { background: #9d3a26; }
 .action-secondary { border: 1px solid #bcbeb3; color: var(--ink); background: #fffdf7; }
 .action-secondary:hover { background: #eeece2; }
-@media (max-width: 940px) {
+@media (max-width: 1070px) {
   .desktop-nav { display: none; }
   .mobile-nav { display: block; }
   .header-row { min-height: 66px; gap: .75rem; }

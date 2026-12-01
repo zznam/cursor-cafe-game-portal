@@ -84,6 +84,17 @@ export async function getGames(options: CatalogFilters = {}) {
     )
   ).map(mapGame)
 }
+// Player workspaces need a consistent snapshot of every selectable game. Keep
+// the public catalog API paginated and avoid offsets shifting between reads.
+export async function getFullCatalog() {
+  const rows = await query<GameRow>(
+    'SELECT * FROM public.games ORDER BY title ASC, id',
+    [],
+    { readOnly: true },
+  )
+  return rows.map(mapGame)
+}
+
 export async function countGames(options: CatalogFilters = {}) {
   const { where, values } = filterQuery(options)
   const [row] = await query<{ count: string }>(
