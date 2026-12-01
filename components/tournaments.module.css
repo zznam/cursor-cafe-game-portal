@@ -1,0 +1,341 @@
+.page {
+  width: min(76rem, calc(100% - clamp(2rem, 8vw, 7rem)));
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) 0 5rem;
+  color: var(--ink);
+}
+.hero {
+  padding: 0 0 1.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+.page h1,
+.scoreboard h2 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+.page h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.hero > div > p:last-child {
+  max-width: 56ch;
+  color: #50594f;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 650 0.8rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+  color: #89422b;
+  margin: 0 0 0.55rem;
+}
+.toolbar,
+.actions,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.toolbar {
+  margin: 1.2rem 0;
+  align-items: flex-end;
+}
+.actions {
+  margin: 1rem 0;
+}
+.row {
+  justify-content: space-between;
+}
+.page label {
+  display: block;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.page input:not([type='checkbox'], [type='file']),
+.page select,
+.page textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 450;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  color: var(--ink);
+  background: #fffefa;
+  border: 1px solid #929989;
+  border-radius: 0.45rem;
+}
+.page select {
+  padding-right: 1.5rem;
+}
+.page textarea {
+  resize: vertical;
+}
+.page :is(button, input, select, summary, textarea, a):focus-visible {
+  outline: 3px solid #18776c;
+  outline-offset: 2px;
+}
+.page button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.page .file {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.55rem 1rem;
+  border: 1px solid #a4aa99;
+  background: #fffdf7;
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+.file input {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+}
+.file:focus-within {
+  outline: 3px solid #18776c;
+  outline-offset: 2px;
+}
+.error,
+.notice:not(:empty) {
+  margin-block: 0.8rem;
+  color: #543f15;
+  padding: 0.65rem 0.9rem;
+  background: #f6edce;
+  border-radius: 0.4rem;
+}
+.error {
+  background: #f9e3da;
+  color: #882c18;
+}
+.sheet {
+  min-width: 0;
+  background: #fffdf7;
+  border: 1px solid #c5c7b8;
+  border-radius: 0.75rem;
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+}
+form.sheet {
+  max-width: 48rem;
+}
+.sheet > label,
+.sheet > fieldset {
+  margin-top: 1.1rem;
+}
+.fields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  margin: 1rem 0;
+}
+.hint,
+.match p:not(.kicker, .result) {
+  line-height: 1.5;
+  font-size: 0.95rem;
+  color: #505a50;
+}
+.sheet .hint {
+  margin-top: 0.5rem;
+}
+.check {
+  display: flex !important;
+  align-items: center;
+  gap: 0.55rem;
+}
+.check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--tomato);
+}
+.schedule {
+  padding: 0.7rem 0.8rem 0.9rem;
+  border: 1px solid #d2d2c6;
+  border-radius: 0.5rem;
+}
+.schedule legend {
+  padding: 0 0.25rem;
+  font-weight: 650;
+}
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+  align-items: center;
+  background: #173c36;
+  color: #fff6df;
+  border-radius: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+.scoreboard h2 {
+  font-size: clamp(2rem, 5vw, 3.3rem);
+}
+.scoreboard .kicker {
+  color: #f0bf91;
+}
+.scoreboard p:not(.kicker) {
+  margin-top: 0.45rem;
+}
+.champion {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: #ffda88;
+  font-weight: 700;
+}
+.tally {
+  border-left: 1px solid #7f9386;
+  padding-left: 1.25rem;
+  display: grid;
+  line-height: 1.2;
+}
+.tally strong {
+  font-size: 2rem;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr);
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.side,
+.toolList {
+  display: grid;
+  gap: 1rem;
+}
+.toolList {
+  gap: 0.5rem;
+  margin-top: 1rem;
+  justify-items: start;
+}
+.fixtures {
+  margin-top: 1rem;
+}
+.match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  border-top: 1px solid #cdcfc0;
+  padding: 1rem 0;
+}
+.match h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.match .kicker {
+  margin: 0 0 0.25rem;
+}
+.result {
+  font-weight: 650;
+  color: #146454;
+  margin-top: 0.3rem;
+}
+.editor {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: #efefe3;
+  border-radius: 0.45rem;
+}
+.editor summary {
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.utility {
+  color: #92361f;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  font-weight: 650;
+  padding: 0.45rem 0.15rem;
+  cursor: pointer;
+}
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid #ddded1;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.table th:last-child,
+.table td:last-child {
+  text-align: right;
+}
+.table thead th {
+  font: 600 0.78rem var(--mono);
+  text-transform: uppercase;
+  color: #535f54;
+}
+@media (max-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toolbar > label:first-child {
+    width: 100%;
+  }
+}
+@media print {
+  :global(body):has(.page) :global(.site-header),
+  :global(body):has(.page) :global(.site-footer),
+  .page .noPrint,
+  .hero,
+  .page button,
+  .notice,
+  .error,
+  .side,
+  .editor {
+    display: none !important;
+  }
+  .page {
+    width: 100%;
+    padding: 0;
+  }
+  .layout {
+    display: block;
+  }
+  .scoreboard,
+  .sheet {
+    border: none;
+    background: white;
+    color: black;
+    padding: 0.5rem 0;
+  }
+  .scoreboard .kicker,
+  .scoreboard .champion {
+    color: black;
+  }
+  .match {
+    break-inside: avoid;
+  }
+  .match:has(button):not(:has(.result))::after {
+    content: 'Score  ______  –  ______';
+    font-family: var(--mono);
+  }
+}

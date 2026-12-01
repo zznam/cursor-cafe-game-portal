@@ -17,8 +17,8 @@ export const LOWER_IS_BETTER: ReadonlySet<string> = new Set([
   'sudoku-zen',
 ])
 
-/** Games with no single-player score worth ranking (two-player only). */
-const NO_LEADERBOARD: ReadonlySet<string> = new Set(['neon-pong-pvp'])
+/** Lower-score games and the head-to-head Pong cabinet do not publish ranked results. */
+export const UNRANKED_GAMES: ReadonlySet<string> = new Set([...LOWER_IS_BETTER, 'neon-pong-pvp'])
 
 export interface ScoreReport {
   score: number
@@ -56,7 +56,7 @@ export function reportScore(scene: SceneLike, report: ScoreReport) {
 
 /** Leaderboards rank highest-first, so only higher-is-better games submit. */
 export function supportsLeaderboard(slug: string) {
-  return !LOWER_IS_BETTER.has(slug) && !NO_LEADERBOARD.has(slug)
+  return !UNRANKED_GAMES.has(slug)
 }
 
 export function formatDuration(totalSeconds: number) {
