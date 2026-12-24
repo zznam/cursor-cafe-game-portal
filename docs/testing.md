@@ -40,7 +40,7 @@ Phaser timer after the final cascade; settled boards now unlock immediately.
 The regression was verified against both versions: it failed on the previous
 game code and passed three consecutive WebKit runs after the fix.
 
-Missing seeded games now fail the browser suite instead of silently skipping. Desktop-only navigation is skipped on mobile/tablet; outage control is skipped when tests run without the isolated database fixture. CI runs Chromium desktop/mobile plus WebKit mobile for the new features and full-catalog touch suite. Chromium tablet remains available locally.
+Missing seeded games now fail the browser suite instead of silently skipping. Desktop-only navigation is skipped on mobile/tablet; outage control is skipped when tests run without the isolated database fixture. CI runs Chromium desktop/mobile on pull requests. `main` and release runs add WebKit mobile for the new features and full-catalog touch suite. Chromium tablet remains available locally.
 
 ## Café release acceptance
 
@@ -58,7 +58,7 @@ surfaces, including every advertised action, pause/restart, portrait/landscape
 reflow, Sudoku/word/mine controls, cancelled sports gestures, and real
 simultaneous contacts for Pong. Existing
 keyboard-focus and runtime tests remain release requirements. Browser CI runs in
-a separate GitHub-hosted Linux job with streamed per-test output, a 30-minute job
+a separate GitHub-hosted Linux job per browser project with streamed per-test output, a 30-minute job
 limit, and an uploaded HTML report. Unit/SQL and build checks also use GitHub-hosted
 Linux, so release validation does not depend on an available personal runner.
 

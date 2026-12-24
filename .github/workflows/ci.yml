@@ -13,8 +13,22 @@ jobs:
   app:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      infrastructure: ${{ steps.changes.outputs.infrastructure }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A pull request is checked out as a merge commit, whose first parent is the base branch.
+          fetch-depth: 2
+      - name: Check whether infrastructure or the image changed
+        id: changes
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only HEAD^1 HEAD -- infra Dockerfile .dockerignore package.json package-lock.json 'next.config.*' .github/workflows/ci.yml)
+          else
+            files=all
+          fi
+          if [ -n "$files" ]; then echo infrastructure=true; else echo infrastructure=false; fi | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
@@ -31,6 +45,12 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
   browser:
+    name: browser (${{ matrix.project }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Pull requests test desktop and mobile Chromium. main and releases add mobile WebKit.
+        project: ${{ fromJSON(github.event_name == 'pull_request' && '["chromium-desktop", "chromium-mobile"]' || '["chromium-desktop", "chromium-mobile", "webkit-mobile"]') }}
     runs-on: ubuntu-24.04
     container:
       # Match the lockfile's Playwright release. The image includes browsers and OS packages.
@@ -45,17 +65,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npm run test:e2e -- --project=chromium-desktop --project=chromium-mobile --project=webkit-mobile --reporter=line,html
+      - run: npm run test:e2e -- --project=${{ matrix.project }} --reporter=line,html
         env:
           CI: 'true'
           E2E_MOCK_DATABASE: 'true'
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: browser-test-report
+          name: browser-test-report-${{ matrix.project }}
           path: playwright-report
           retention-days: 7
   infrastructure:
+    needs: app
+    if: needs.app.outputs.infrastructure == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
