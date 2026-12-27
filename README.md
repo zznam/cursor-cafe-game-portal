@@ -30,6 +30,8 @@ before deploying this release. Seeding retains game IDs and existing player acti
 
 Use Node.js 22.12 or newer within Node 22.
 
+`npm run type-check` runs TypeScript 7.1.2 through the `@typescript/native` alias. The `typescript` alias supplies the TypeScript 6 API required by ESLint and the compiler that Next.js resolves during builds.
+
 ```sh
 npm ci
 cp .env.local.example .env.local
